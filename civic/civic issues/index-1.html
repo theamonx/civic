@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Crowdsourced Civic Issue Reporting and Resolution System</title>
+
+        <meta name="description"
+            content="CivicFix - Clean & Green Technology. Citizen reporting, municipal triage, SLA monitoring, and analytics." />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+            rel="stylesheet">
+        <style>
+  /* Animated gradient background for hero */
+  .hero-bg-anim {
+    position: absolute;
+    left: 0; top: 0; width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(120deg, #7c5cff 0%, #00c389 100%);
+    opacity: 0.13;
+    animation: gradientMove 8s ease-in-out infinite alternate;
+  }
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+
+  /* Decorative SVG waves */
+  .svg-wave {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    width: 100%; height: 120px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Add subtle shadow to cards */
+  .card, .feature-card, .case {
+    box-shadow: 0 8px 32px rgba(124,92,255,0.10), 0 2px 8px rgba(0,195,137,0.08);
+    transition: box-shadow 0.3s;
+  }
+  .card:hover, .feature-card:hover, .case:hover {
+    box-shadow: 0 16px 48px rgba(124,92,255,0.18), 0 4px 16px rgba(0,195,137,0.12);
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  /* Animate images on hover */
+  .case img, .feature-img {
+    transition: transform 0.7s cubic-bezier(.23,1,.32,1), box-shadow 0.3s;
+  }
+  .case:hover img, .feature-img:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 8px 32px rgba(0,195,137,0.18);
+  }
+
+  /* Add fade-in-up animation for hero */
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1.1s forwards;
+  }
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: none; }
+  }
+  :root{
+    --bg-1: #071422;
+    --glass: rgba(255,255,255,0.04);
+    --muted: #9fb0b8;
+    --accent: #00c389;
+    --accent-2: #7c5cff;
+    --surface: #071a1a;
+    --card-bg: rgba(255,255,255,0.02);
+    --glass-2: rgba(255,255,255,0.02);
+    --max-width: 1200px;
+    --radius: 14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    background: linear-gradient(180deg,#04202a 0%, #071422 40%), radial-gradient(600px 300px at 10% 10%, rgba(124,92,255,0.06), transparent);
+    color:#e8f1f2;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* layout */
+  .wrap{max-width:var(--max-width);margin:0 auto;padding:24px}
+  header.site-header{
+    position:sticky;top:0;z-index:60;
+    backdrop-filter: blur(8px);
+    background: linear-gradient(180deg, rgba(2,10,12,0.55), rgba(2,10,12,0.35));
+    border-bottom:1px solid rgba(255,255,255,0.02);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    max-width:var(--max-width);margin:0 auto;padding:14px 18px;
+  }
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{
+    width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#021; font-size:20px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .brand h1{font-size:16px;margin:0;font-weight:700}
+  nav.main-nav{display:flex;gap:18px;align-items:center}
+  nav.main-nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;transition:all .18s}
+  nav.main-nav a:hover{color:white;background:rgba(255,255,255,0.02)}
+  .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#021;padding:8px 14px;border-radius:10px;font-weight:700;box-shadow:0 8px 20px rgba(124,92,255,0.08)}
+  .hamburger{display:none;background:transparent;border:0;color:var(--muted)}
+
+  /* hero */
+  .hero{
+    display:grid;grid-template-columns:1fr 440px;gap:28px;align-items:center;padding:56px 18px;
+  }
+  .hero-left h2{font-size:40px;line-height:1.02;margin:0 0 14px;font-weight:800}
+  .accent{color:var(--accent)}
+  .hero-sub{color:var(--muted);max-width:60ch;font-size:16px;margin-bottom:22px}
+  .hero-cta{display:flex;gap:12px;align-items:center}
+  .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:12px 18px;border-radius:12px;color:#021;font-weight:800;border:0;cursor:pointer;box-shadow:0 10px 30px rgba(0,195,137,0.08)}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:10px 14px;border-radius:10px}
+  .stat-row{display:flex;gap:12px;margin-top:18px}
+  .stat{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:10px;width:120px;text-align:center}
+  .stat .num{font-weight:800;font-size:20px;color:var(--accent)}
+  .card{background:var(--card-bg);padding:14px;border-radius:12px;box-shadow:0 8px 40px rgba(2,6,10,0.6);border:1px solid rgba(255,255,255,0.02)}
+
+  /* hero right (map / preview) */
+  .preview{
+    border-radius:12px;overflow:hidden;height:420px;position:relative;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    display:flex;flex-direction:column;
+  }
+  .map-img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.03);transition:transform 1200ms}
+  .preview:hover .map-img{transform:scale(1.06)}
+  .preview-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+  .chip{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;color:var(--muted);font-weight:700;font-size:13px}
+
+  /* sections */
+  .section{padding:48px 18px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feature-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px}
+  .feature-card h3{margin:0 0 8px}
+  .feature-card p{color:var(--muted);margin:0}
+
+  /* case studies / three-up */
+  .three-up{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+  .case{display:flex;gap:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:16px;border-radius:12px}
+  .case img{width:120px;height:80px;object-fit:cover;border-radius:8px}
+
+  /* forms */
+  form .field{display:flex;flex-direction:column;margin-top:12px}
+  input[type=text], input[type=email], textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+  input[type=file]{color:var(--muted)}
+  .small{font-size:13px;color:var(--muted);margin-top:6px}
+
+  /* footer */
+  footer{padding:36px 18px;margin-top:48px;background:linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.35));}
+  .footer-grid{display:flex;gap:18px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+
+  /* utilities */
+  .muted{color:var(--muted)}
+  .glass{background:var(--glass);padding:10px;border-radius:10px}
+
+  /* responsive */
+  @media (max-width:1100px){
+    .hero{grid-template-columns:1fr 360px}
+    .map-img{height:360px}
+    .three-up{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:780px){
+    .nav { padding:12px }
+    nav.main-nav{display:none}
+    .hamburger{display:block}
+    .hero{grid-template-columns:1fr; padding:36px 16px}
+    .preview{height:300px}
+    .grid-3{grid-template-columns:1fr}
+  }
+
+  /* micro animations */
+  .fade-in{opacity:0;transform:translateY(10px);animation:fadeIn .8s forwards}
+  .fade-in.delay{animation-delay:.14s}
+  @keyframes fadeIn{to{opacity:1;transform:none}}
+
+  /* subtle floating decorative */
+  .float-deco{position:absolute;right:8%;top:10%;width:220px;height:220px;border-radius:999px;pointer-events:none;background:linear-gradient(90deg, rgba(124,92,255,0.12), rgba(0,195,137,0.06));filter:blur(26px);z-index:0}
+</style>
+    </head>
+    <body>
+        <header class="site-header" role="banner">
+            <div class="nav wrap" role="navigation"
+                aria-label="Main navigation">
+                <div class="brand" aria-hidden="false">
+                    <div class="logo" aria-hidden="true">CF</div>
+                    <div>
+                        <h1
+                            style="font-size:15px;margin-bottom:3px">CivicFix</h1>
+                        <div class="muted"
+                            style="font-size:12px;margin-top:2px">Clean & Green
+                            Technology</div>
+                    </div>
+                </div>
+
+                <nav class="main-nav" id="mainNav">
+                    <a href="/" data-link>Home</a>
+                    <a href="/about" data-link>About</a>
+                    <a href="/features" data-link>Features</a>
+                    <a href="/report" data-link>Report Issue</a>
+                    <a href="/contact" data-link>Contact</a>
+
+                </nav>
+
+                <button class="hamburger" id="hamb"
+                    aria-label="Open menu">☰</button>
+            </div>
+        </header>
+
+        <main id="app">
+            <!-- floating decorative -->
+            <div class="float-deco" aria-hidden="true"></div>
+            <div class="hero-bg-anim"></div>
+            <div class="svg-wave">
+                <svg viewBox="0 0 1440 120" fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    style="width:100%;height:100%">
+                    <path d="M0,40 C480,120 960,0 1440,80 L1440,120 L0,120 Z"
+                        fill="url(#grad1)" opacity="0.18" />
+                    <defs>
+                        <lineargradient id="grad1" x1="0" y1="0" x2="1440"
+                            y2="0" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#7c5cff" />
+                            <stop offset="1" stop-color="#00c389" />
+                        </lineargradient>
+                    </defs>
+                </svg>
+            </div>
+            <!-- Routes container -->
+            <div id="route-root"></div>
+        </main>
+
+        <footer aria-labelledby="foot" role="contentinfo">
+            <div class="wrap footer-grid">
+                <div>
+                    <strong style="font-size:18px">CivicFix</strong>
+                    <p class="muted small"
+                        style="max-width:340px;margin-top:8px">An integrated
+                        civic issue reporting & resolution system connecting
+                        citizens with municipal teams — tracking every report
+                        from capture to closure.</p>
+                </div>
+                <div class="muted small">
+                    <div style="font-weight:700;margin-bottom:8px">Contact</div>
+                    <div>hello@civicfix.example</div>
+                    <div>+91 80 0000 0000</div>
+                </div>
+                <div style="min-width:220px">
+                    <div style="font-weight:700;margin-bottom:8px">Quick
+                        Links</div>
+                    <div style="display:flex;flex-direction:column;gap:6px">
+                        <a href="/" data-link
+                            style="color:var(--muted);text-decoration:none">Home</a>
+                        <a href="/report" data-link
+                            style="color:var(--muted);text-decoration:none">Report
+                            Issue</a>
+                        <a href="/health" data-link
+                            style="color:var(--muted);text-decoration:none">System
+                            Health</a>
+                    </div>
+                </div>
+            </div>
+            <div
+                style="text-align:center;padding:18px;color:var(--muted);font-size:13px">©
+                <span id="year"></span> CivicFix • Built for smarter
+                cities</div>
+        </footer>
+
+        <script>
+/* ---------- Single-file SPA routing + page templates ---------- */
+
+const templates = {
+  '/': homeTemplate,
+  '/about': aboutTemplate,
+  '/features': featuresTemplate,
+  '/report': reportTemplate,
+  '/contact': contactTemplate,
+  '/health': healthTemplate
+};
+
+function renderRoute(path){
+  const root = document.getElementById('route-root');
+  const fn = templates[path] || templates['/'];
+  root.innerHTML = fn();
+  runPageScripts(path);
+  history.replaceState({}, '', path);
+}
+
+/* ---------- templates: return HTML strings ---------- */
+
+function homeTemplate(){
+  return `
+  <section class="hero wrap" role="region" aria-label="Hero" style="position:relative;overflow:hidden;">
+    <div class="hero-left">
+      <div class="fade-in-up">
+        <h2 style="font-size:44px;line-height:1.05;margin-bottom:10px;font-weight:900">
+          Crowdsourced Civic Issue Reporting<br>
+          <span class="accent">and Resolution System</span>
+        </h2>
+        <p class="hero-sub" style="font-size:18px;">Empower citizens to <span style="color:var(--accent-2);font-weight:700">report</span>, <span style="color:var(--accent);font-weight:700">track</span>, and <span style="color:#00c389;font-weight:700">resolve</span> civic issues for a cleaner, greener city.</p>
+      </div>
+      <div class="hero-cta fade-in-up delay">
+        <button class="btn" onclick="navigateTo('/report')">Report an Issue</button>
+        <button class="btn-ghost" onclick="navigateTo('/features')">See Features</button>
+      </div>
+      <div class="stat-row fade-in-up delay" style="margin-top:22px">
+        <div class="stat card"><div class="num" data-target="2500">0</div><div class="muted">Reports / month</div></div>
+        <div class="stat card"><div class="num" data-target="92">0</div><div class="muted">Avg % ack</div></div>
+        <div class="stat card"><div class="num" data-target="30">0</div><div class="muted">min median ack</div></div>
+      </div>
+    </div>
+
+    <aside class="preview card fade-in-up" aria-hidden="false" style="position:relative">
+      <div class="preview-head">
+        <div class="chip">Live map</div>
+        <div class="chip">Pilot wards: 5</div>
+      </div>
+
+
+
+
+      
+      <img class="map-img" src="https://www.google.com/maps/search/google+maps+link/@28.7144061,77.0909803,3055m/data=!3m2!1e3!4b1?entry=ttu&g_ep=EgoyMDI1MDgyNS4wIKXMDSoASAFQAw%3D%3D" alt="map preview" />
+      <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?q=80&w=800&auto=format&fit=crop" alt="city" style="position:absolute;bottom:-18px;right:-18px;width:120px;height:80px;object-fit:cover;border-radius:16px;box-shadow:0 8px 32px rgba(124,92,255,0.10);opacity:0.7;">
+    </aside>
+  </section>
+
+  <section class="section wrap">
+    <h3 style="margin:0 0 12px">Why CivicFix</h3>
+    <div class="grid-3">
+      <div class="feature-card fade-in-up">
+        <img class="feature-img" src="https://sdmntprnorthcentralus.oaiusercontent.com/files/00000000-29ac-622f-82ed-028691fcb166/raw?se=2025-09-01T15%3A47%3A11Z&sp=r&sv=2024-08-04&sr=b&scid=c124b018-4039-568e-8e42-ad512403d8d0&skoid=e9d2f8b1-028a-4cff-8eb1-d0e66fbefcca&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-08-31T17%3A53%3A18Z&ske=2025-09-01T17%3A53%3A18Z&sks=b&skv=2024-08-04&sig=RfI0qC0cN2/%2BoQcnQtb4R/tj7sy6XtktEzMjGKHVDns%3D" alt="Report" style="width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:8px;">
+        <h3>1-tap reporting</h3>
+        <p>Capture image, auto geotag, optional voice note — submit in seconds.</p>
+      </div>
+      <div class="feature-card fade-in-up">
+        <img class="feature-img" src="https://www.civiceye.com/wp-content/uploads/2022/01/Incident-Map%402x-min.png" alt="Routing" style="width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:8px;">
+        <h3>Automated routing</h3>
+        <p>Geofence + category mapping send issues to the right department or contractor.</p>
+      </div>
+      <div class="feature-card fade-in-up">
+        <img class="feature-img" src="data:image/jpeg;base64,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" alt="SLA" style="width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:8px;">
+        <h3>Transparent SLA tracking</h3>
+        <p>Citizens see acknowledgment, in-progress, and proof-of-resolution with photos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h3 style="margin:0 0 12px">Case Studies</h3>
+    <div class="three-up">
+      <div class="case fade-in-up">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDEujBGBvY2YWJ4FOt_UeppTZqA1adIkzCWw&s" alt="Housing Society" style="border:3px solid #7c5cff;">
+        <div>
+          <div style="font-weight:800">Housing Society Pilot</div>
+          <div class="muted small">200 families • 2 months • 60% active users</div>
+        </div>
+      </div>
+      <div class="case fade-in-up">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4XpVFk5UKMR0Pd4mS4uiD03No5x8VyGP2Mg&s" alt="Ward Clean-Up" style="border:3px solid #00c389;">
+        <div>
+          <div style="font-weight:800">Ward Clean-Up Program</div>
+          <div class="muted small">Heatmap-based targeting reduced service time by 18%</div>
+        </div>
+      </div>
+      <div class="case fade-in-up">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxITEhUSExIWFhUXFxkbGRgXGBgfFxgXGB4XGBgYGx0eHSggGBolHRcXITEiJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGxAQGy8lICUtLy8vMi8uLS0tLzUtLS0tLS0tLS0tLS0tNS0tLS0vLS0tLS8tLS0vLS0tLS0tLS0tLf/AABEIAKgBLAMBIgACEQEDEQH/xAAcAAACAwEBAQEAAAAAAAAAAAAABgQFBwMCAQj/xAA+EAACAAMFBgMFBwMEAgMAAAABAgADEQQFEiExBhNBUWFxIoGRBzJSobEUQmJywdHwgpLhFSMz8RZDorLD/8QAGgEAAgMBAQAAAAAAAAAAAAAAAAQCAwUBBv/EADARAAICAQQAAwYGAwEBAAAAAAABAgMRBBIhMRNBUQUUIjJhgUJxobHR8DNS4ZEj/9oADAMBAAIRAxEAPwBqjyzgakDzj2moil2tsOtO4jXuu8PHBSy3WYDoQexEed8vxL6iM6VnlOs6UcLKainPiOx5Qy23Z6VeaNapGGXOKiozpvBXErinuNkQw0z6iKnq8LLXByLzlefl9RiDjmPWPtRzjN7HNmSV3MxSJgZgyk5gg0p8jpF1Z5hNMzn6fykW+N9BaWpx5DdWPJmr8Q9RCysrCc2qeFSaft/DEQNKHgP+5nUgCo5Gp0zrnE1Zkqeta/D+o475fiX1EG+X4l9RGT33Z91MwAeEjEtc6AkinXQ/KIimgLHyH6xzxfoWrU58jYjPT419RH0zVGRYDjqNOcYk8uuVBzjUNptlTbLHZLRIFLRKs8vLi6BQcHcZ0rzI4wvZrVCWGhyuLnHcXu+X4l9RH3eLzHqIyywW5Gosw7uYDQ1FFJ01I8JHIwyKZSyzvWRRwJYA5aUpqDn6wPWNfhOpJrORu3q/EPUR6BjMLfeMpnTd4iVPvEZHOtANaa684dbmn+EUOR4cukLX+05VPmH6/wDBqjSxujlSLxVJzAqI5zJirkxAPUgR42atxSbMsx0YbxOhFA6+dVb+6En2y3YayLQxB96U2XeYnl78FXtPe0tvf1/4Rs0uzPI7/aE+Nf7hHpJqnIMCehBj8+BF5D0hy9kkof6iKDLczK05eH9aQxPWOMW8fqUxry8Gpk0yOsFYpbwYTLfNI0lqksHsMZ+bkeUdLfaQilmNAoJPYQlL2u08bP1/4Ox0Ccc7v0LNpyjVlHmI+faE+Nf7hGH3xP3r70j3wG7V4RXtJHIekaXjv0MtTTP0B9oT41/uEfd+nxr6iMBl2TpDZdOyU11WWJOObNzUlyolrzbLzPoM4jLVqPaJRzL5fI1NJqk0DAnkCCY64DyPpH3YzY+TYASPHNIo80jPgcKj7q14caCtYYZ9oUd+RiD1v0JKIuER5xDmIL5ttTTLPhy7xU2az5kwLWP/AFONYLbEOYj5jHMeoirttnNBQRTT5PSO+9/Q5kbgw5wVhUsYZsgSBXPPKOl42ifLCylmhVbFmFBYDhSpIrmMzy0zyPfH6AhkE9PjX1EdBGaXVsmQyzKqzK1WLVKsdQaUqDWh1PnDXa73MiU7sakDQcqgE9Bnqekd97+gZ9C+VwdCD2MeoRvZ1PMyZaHK0LBCTzJLEw8w1CW6OQTyfV1EG0CVgXUR8vCXMNcSMO6mnrpCes7QCLaJNCVIyMerhtsyzTcS6cRzH7xZXlZ658YgvZyaEaiFVLBBxyQtvLQv2n7Qn/tQHpjWinLsVPcNFJdtrJajkmugPOGa2SEMsh0DL1+6T94HUEdOUL94XfupcmeamVNqA3GXOQlZkptPEGUkNlUCGIWR4TFbKZNNouEszTAAQf5zizskg4QDhUDI01/wYW7tdZhoZs4gZkVoKV0OeesWcqWZjUw0lrogORP4uf0hgQaw8M8Xpdsme+KU7F6AYQpKUGQ8XDrSvaFOcanDy18o02WyouIlVUcQf56QjX9dMxJgcSwkmaSa1r1K5gEA6io07RXKW1ZGaIuctoXDdTWmdLkrk0w5nkoFSfJRG8SJaomFfdRQo7KKCM/9lNgBmTrQfuKEXu+Z+QHrGgT8gF5mMW+eWeiqjhYQlbd7FpNlm0SlCzPvgaPyP5hGSzrGUOYj9K2ym7YHlGMbS4FcllyJOYHKNLSpyq/IyNZYoXY9Rcu6TiNIcrkelUrXCad+R9IWboAmzkkpWjMMRAzw6t50rDxf9zS7O32iRNDJliQ+8Bz8v3hTXpSSXmaXsye1v0ZzvC1mS0u0qKmUwJHNcw481JHnFl7U0WddrutGwtKmKRyLKpI/pdogTqTJR6iONyubRY7RYW95JbIv5WB3Z8jl/SOcZ1E9v2Zp6iGVkyQGGz2W2sJeKA/+yXMT5CZ/+fzi12b2GlOitPD4iAStSuE8VI1BGkW18bMWeyyjarPKwzZPiBxOajR6gkj3SYenqYSzATVE18RI2d8YmTtd5NmPXozEj5ERQ+0i34JO7BzmGn9Izb9B5ww7Ny8FnReSiEPbRzaLdLkLnTCtOrmrf/HDCmmh4l4zq7PCoeSDbrBgSUv3gik92GI/WIAk5ww7QYd8WA8FQpHIqAv6RGkygDXIjgf07x6GyO08rRZuWSbsvc+9nS1IqK1I5gcPM0HnG23Zd6SqsabxgAacANFHT+cIrNkdlksqB3OKawzpog5D9TDA7ADKM+fxT3enRqV/DDb69nifNoIXr2vRFVnY0VRU/wCOcSLxtRZgi6k0oYzbbe1O00ySfCtMhoTzPOIykoosrrdjwiw2YvU2mbPxZGoZQdQlMPrkCerGGqVKjK7ntps85JwFcJow+JTkw9PmBGuWSYkxFmIaqwqD/NDHapbg1NWx58jjOl5dor7RZwYuJ4yiFLlYmHSLWhU4/wCnrLlnnqRzJ0EUT3fMJqWqf5kOnSLi+ba+MS0AqBVixyWunc0r6iKqajn3pzf00A+UcQNo5u7y18VCB5Hy5mOu2MhZF3vLYYp07CGpnQ1Bp+RRUdSa6mLC47lkECc/ibFRcRrQg0qa8awte1G8yJwlVyChv6qn9vnFW7dYor7jUK9lbm/NcEH2SpSZafyy/q/7xpMZz7KXrMtP5Zf1eNGjZo+RC6PUvUdxDhvKQnJqO8M6PC2t/D9yUTtOlI/vorD8Sg/WIM7Z+yNrJUflJX6ERMxx6DQjklgobZsXZ3VlVnWoI4EZ9xX5xFu7YrDZ7TZLQ6zZM5sSkAhlYqoY0NQDjUOCDqTDUDHrHHHysAuHlGCvs5bbvmYJsppkskBZ0tWK0rlioPDlnnlwqYmWAgYmZqKScuNO2tDwjcBMjlOkSn9+WjfmUHTMawzDUOKw+RO7Rqct0XgzOwWPNXmClPcla4a/eb8fTQRPvSUs6W8siuLLrXXEOAoeMObXPZia7pQelR9CI8f6FIGgYdmP61jjuT7OR00o9C7sPYvs1mmLMYCs1jXQFQq0jratrrGswAzK04qrEeoEe7bsKjqQtpnLXEfEQ1C2ppQUOnpCdenswtwFJdokzh+PEjgdwGB+UK+FCTy2x/xbIrCw/wC/Yf7vv2z2kNu3DAZEZg59DnGe7aXM60IJw50I655x52W2BvKzWneOq4ApHgmA1rzrSHu03RNdSjLk3HI0PrE6rnTZtXMWU6jTK+re8b10ZFsnP3U7etqv/VPnGoTrJvlxFAysKg9Iz2+tl7bKmMws8zACSWVaii8cq5cYa9i7fO3OGYrrQ1Ukag9NRBr4QcVPPJL2dOxScccPkhNZms7tKNcJzSvFeXcHL0PGKK12tpE9Z61yyemrIdR30I6gQ939MDyzWuJPEpKnOmq10zGWfGnKEO+LbJzUYmYgEAVFCda+Q+cZcF8RvJ5hhjzIddyZkt95XMHni0PUZiPl63miSg05SqPSWailC2RBHmfSI9hny0WXPREEibLCulKCWcgrEcFOatyJB0qRZWqxMVEtWAdQWlM2avkQVeuuRKnjQg8xHMcnMoprLMRcShhlp1XmIzfZue062zJ9aHDMcHlXJfQGkaDe11smGZLlESXFHWtGktpT8pzFOHYilFcWzcqUzOkxy2BwVYCmEkUIIz9Yf9muEbee3jBm+2VOWnbj0k8lZMmEvSqNzDZQ/eze5XIFomKFliu5GEAsTlj54aVA51rpSue2WXW1odys1UbEyNUKwHAnr59QRWN4uu8pc+WJkvTQqfeQ/Cw4fQ8I0dXanLZ5mNoNM1BWeRJmrxilvW8AoP6kU+UT7da8Iy1hUvOzb3ViOOWhPMwhZNQWWadcHN4KG/LeAZdoV/FJmo+HmCcD9zhZqQsXnO3s6ZMpTExNOQ4D0hgva6Cq4sVQMyCOWnzpC+VhR2ZXJpU1qPKIrS4tNmr8ayTAGJMhj41+H8ajmOQ1HlEOYI7XBcjWydgzEtc3bkOQ6mJQnjk7bFSWGadvVmKCjBlYVBBqCDxEdJckS0ZmP85d462SzpLlhEQKiigA4AQvWPaSRNAaZMVWBNFNQBmaZnImlM+sN1aiM++GZdumlHlcojWexuSZkweJyTTlyHYCgjvNstcyR5RZogYVBqOYII+Ucp8qghlCbFa9LS6gqpI5dGGYbyMKe31p30xZ9KYqhhyYUFPL51BhxvgqoLMaAcTFPeNns72cPNmbt5rAS0pXGBXxsBmpFaY/6c9IpntjJNdjVEpSi4vo4eyL/ktP5Jf1eNLhE9nV1NInWipBBVKU6F6/WHuNTTPNaZGSw8H1NR3i+M6WNZi+sLznI9jCfJv2fzXzEUaxdAjUTb5Y0JPkY9fbidF9Yz2Xf84fD6f5iUu0E+g09IRwdyPSu55COtQNTCLPv2aoBZyBQlqUFFUFmOmgA+cGzF8i3I0yVjOFqMJmTAnMaMQR2gfHJ1c9DubUOYgFoirs9mw65kdDHy97wWzyy8yqr2J+QBjiw+iTTXZcrOjoJkIkjbeyZf7jUPHA1PpWJsjbGyswRZtWOgCv+0AYHETI+44Xl2hlVpi9QR9Y7LfSc/mIjuXqdcWvIu8cGKKhb2Q8fpHsXomhYA8qivpWO5OYLMvlCg9FZhTIMwyHIkReTb1QA1amWpBA+fr5QjPbgcThQcTM2RofESf1hbULOBzSdstZ9qAyrSEG82bfVFmLJViGpk+gIB0yOVP8xcXjb5gBJOVNAa/Ij5xVbNTXad/uqXlKrEIGKlTXFXLUa14ZivCKoRxljr9Cx2Jv0b1rNMRhLm1Cq6mgNDVMxTCQO1e8Ptll7tFloaouQxEkgDQVOZoOJzhHtt0ra0adY2w2iUQcBYkEg1ANTVTlka0h2kzqhThKkgEqdVJ1B7aRXY12uCC75JymoIahBFDlqDGa3zZns89kB0zWvFG0r8weojRkPKFjb67pjqk+WuLdhg4HvYTQhuoBB9Y7XJp5XYNReYy6fYofaDLqyqc/eU09VPbgcu0WVwXxOM9TZjn9/FULgGoca15ca+cV0ogpixVB6xycAmoNDzBpE92Zbn36k/CShsj16Gi3paZj0CKKEZ1PHl26xW72YPelnyhTk2uemavUcm/cGJ0jaaapGJGp0YHLsQPrEZqU3l8lcK/DWEi5vkkyqAUxUrXUQqTJdIvLbtJKc1CPQ5EMBUdRQmsU020ox8OfQihz6GKYxku0XZWCLuWdgiirMaCNIuG6ls0nANdWPxNx8oj7N7PCQBMfOaw/sB4DrF9akonpFnZTKSOU80lMT8LfQxkyyaCNUvX/AIGXiVIHpGc/ZyREc8k61xkrVdkNUdkPNSQflHZdoLXUIk13Y5ABQzE9PCSYi3ioXNnCj5+Q4xXG+XWW0uT/ALSH/kf/ANrj4S33V/CuvEkQ7TGTXAlqLIJ8o6Xrb5hY79jMmLomIYEP4sOVfwr5kaGnmzWY42JLHjxpoAOAA5DSOFmcs1AKLFjMsBIqMj2yh2McGdOeeB19m7OTNLMTULQHMjM8YeIRPZq7YpysKUVPq0PcadHyI5Ho8TvdPY/SM2lTDQRpUwZHsYzy12dhmdRrw7GKNX5F1eMM7yHqYtQPdHmYoLNOziXel6JIlbx8wclSucwjgPwfE3lnWEWiLIu2164ZO6X35woBxEqoLN/UQFHQGGH2JSlFmnviqxm0I+HCoI9cRjMJ1oZ5j2iaasc6cq5IvYDhyA5w9exe+kR5llfIzmxI3AsooU70FR2Mcug/CeDtM14hrUs1akVm19hadIYBmAGdEpU9DXhFxu6ZiOLOaQjCTg8js0prBhNss7y6qFbL4gKAc4uthcEpmmzBiZvDU8F/Dyhh25uRkO/lLjWnjTivUDiPpCTZ7xpkOdRDUnvjwLxW18mrK0oioao7RDtclG91wphXuvaMSkIdajFWlc8+UW0u0WadRh+vp3jPsg4PofrkpItLBKZJTl2DHgQOEQ0lKTmqnkSBEqbMVZYQcY4SpwxdorZNI6pYkcFGWqnUVND5AxFvHZ6UFG7JSvD3gPXP5xYyJmp6fwxBvS+BogqQNTpnxHOL4Qsl0UuyMX2KtruqcNfGvDCc/MEfrEC70UWiVQzFVqq1SaHEpAyOmdNIk3lNnsQ29ZSpquHIDy48s6xDnXwSlGTC4YHGnBlNQwBzU1z4ww65RXJ2FymNcq7Ws7idJriAOIVqrKfn18o7ja2WrYJ2KU2WZFUPmMx5gRz2JvYWiW0tmxtKC+I5MQ2KgYUyphIrxyj1fmy02aapKah7D6kQq4vdhrJfuhjOUhlua85U9MUuaj01wMDTvyiZvTwjJP8Ax+32SYZkuWwYe6ysh9QDn2pSH3ZXaFbZLOizk99OfDEv4emo05E9tpcVlFULYyeMpiXtps5Nkzd5Z0LS5pyVQSVc5lQvEHMinUcBCoLzZSQwIYGhrkQRwI1B6RvBNYpr9u2yTkY2qSGKj31BEyg0ClfEe2kW0TjP4ZdkbpTr+JdGWSb2rxiwlW5Txjlbdjjm1nmCnCXMPiA/OooT5AdTqV+0yZ8k0mIy9eHkRkYvlQvIhDWeo3CYpj3uFbWkKEi9COMWUm9weNIplTJDMdRGQzWa9rTJpgnMQPuv4l7Z5gdqR0tO2lrJLgoqigw4QRUZs2efEZVigW8hTMx4tTErh6H1OZ8+HlHa6+eUUaqcVFbey6mbUWuYzsZijCQAAow0oDxqfnFTMvxpq1eWmJq5riAB54a5+sDuKscgKVHfML6qo9Yp7E2nGgHz/wCovVMO8CPj2LzPr2UsalqntTy7RHt6EKFK1QnOmuWdIthLBAP8rHm3SsUmlPEsxaDniIX9YuTF2yLYLtDDFIcPxKnJx5RZIWUUcEeUQpNk3c4zKkCUoAKmhZxRiPME+kME23FkV5tB4VJIGQDcSOVcq8Ilkgy02Gw45tDXwrX1aG+EzYRCJ08FaeFM8qHNsxSHONHT/wCNE49HmY1ATyBPpGbf+ay5lXm2VcRA/wCOYQumlGU0Fe9Kxo9o91vyn6R+f2XSnECKtV2hiqKcWM1u2uWp3NklodKs5cdwKAGFq222ZNcvMYsx4nlyA0A6CO5sBAq5p04/4jnKsDMCVzoaGmvprSFYxy+CF0HWsz6OIJOX8qYtJrNZxJmIaTEfGDyORH0iELOyULCnePV4WgkBfM/pE2mlyLpptYN4u/bqyzLMk9pqoWFGQnxK41FNYg2n2hWIEDE5A4hDSMiunZm2WhQ0qV4G0ZmVQaZVFTUjXMCmUWv/AIDb/dO6HeYcvRTCvutfnkZeos8sGkWTbCy2iYAk4Do3hJ7VjPNqbG1nn49ZLNmVAxAcT/NYmXb7NZla2ictPhlE4j/U6UH9p8ocpGzVlVFFJjgDLHMYkcCDw1B4QRo2PMXx9TrvUliS5+hktqDsRuy03ESFwgkmmfujOtIutnLmvNWxrLKA6iecIP8ATmw70jSLpuizWUNuJKLjzYksWPSpOQ6DLpHYTB4s9DxPOhyPLP8ASLdixhlfiPOVwR5FmNBvCCw+HQeZzPpHZrOgXwjMnUn5Rxn3lKX72Lt++kVlpvonIAryoc/PKK40Qj0icr5y7ZYuhoOmlTl5coqrbakGdanpn89Ir7Va2Ort5sR8hEPCXqoqK+8xBLAefH0i14issrjmTwuz7brfnhUZnIAZnyHGI9nu+cSS0ulfiIHqIZbrmyJIwy0IY6sRVm7n9BlFlOVXZVK1JzMZ92qzwlwaFGncXlvk4ezu6zJtW8Z0IdSuFc/EPEpOWooafmjTZqxnJcSGlMvhVJiseVKjF8qxpEwiLNLY5xZRrq9sl+RS3lZa8IzGzXULPammiZMDrMYqAAFoSThPxChp1jXZ3b6Qk34XSaaSwynMc+sT1TahwUaFJWtP0LyxTknyxMTzHI8REe32NZi4XAI+hGhjjcdowqDhwhicQ/WLq1SQcxGc4/ij2ayl+FiFbbM0tiDWnA8/8+sQLTYy3WsOtvsYdSDC8ZZXwnhUeXb940NLf4i2vv8AczdXQ6nuj8v7CPb9nK+6oB6ZdO0U8y5iMsWA/jHh/vGnYjzjTLPPQ0xcePfLy04con/ZpTjNRT9/mc+2sMsXhNoxqZZZsl1xDrkQQadomf6n0z4d9frSHvaLY2UwrLyfRVIBBJpSikZZ5Qr7Q7KNIcBVY5VcAeEcip5aih5QKPASsyyvn28BTxPDqaUr+seLFQKBxOf7fKIjWI1oajLiOHGkfZ1QRQjKvpHdpzJbSpg5R1msHluAc8JplxGY+kU6WluXpHeXbKa1jm042T5do3yDOjMoPTeSzRq9wUMS/tFQmEZqpUqeK/eQwtSiVJQc6r35dyvzUROW1moBOFxx+IR3Bxj1sHKCmYFJKUGEHVKk+HsOEN8JXs8ILTjxotfVs4dY0KP8aJx6Odo9xvyn6GMDs5FAdTQUjfLR7jflP0Mfn5D4R2inV+Q1Q8ZJcoM7BQWZ2NABqSeHWGOXsPbRR0MoNStMZDdj4aehiw2CuTBS0OPGc1B+6rAgGnM1J6ADnDziHyMKpY5IXX7vhwJ9m2BYgNOnAMBX/bGIAVzoX4+VIuf9DsktlUWeXMExvemAOzAgZ4mBpSlaAAZ6cYu0fzBGf1/aKqacM5Qa4UxvzoWOEf8A2eLHJsTUUuiycAFaAAAAKBkABkAOQA4R9E2mf/f/AHEb/VVpTCT5ARHe2FjkoXrqf2iJNFmLTiGIZ6+VOERTayooCK1NRrqSaGITWzApXU1rXlzrFO9tw1zzPCBLIZwXlpvdVFaYe5yHWKtbwxriNPESVBFPDko9aV84gpZjMIxnXhF5LuANRmYnKgAyAA9Yqsurr4b5La6bLFlLgpp1pz1jmkqY58Mt27Agepi/mXKtCAtOo19dY4We5rQDRJr+f7xR75u4gv79i/3VRWZywv76lULonE1c4ByUEt61y+cW1ksshFwgMOZOpPMxd3fd05f+Wdi6BR9f8RYLZkGeEViMqb7fneEVPX6an5E2/wC/3gXLPZAWGEkgHPI8IuZVnNS2Ht2iwgjvuEX3JlD9tTzmMF9+f4FvaCwT3QiXLxGnxKPqRDrdV4PuZQmsBNwLvDTIOAMVOdTXpFdBDFWnjWsIVu9pW3fMl9s/yX4nIdHXvUVMVe0VlxysY1Uk9xTMfKvlESPqsRoTEp1KUWmRr1rhJPBU/aBhGfDiItLlvEMN0zCo93PUcoq7ZcavUpMeWfwmq/2n9KRSz7rtks1BWaBmCuTDy/asZ701kOezaq19FvGcP6j3PQRQXzYi4xSzhmLWh/QjiIk3JehmpSYMLjJgecSZycRCssxe6JoRxJbZCPImVxBlwTM+eHFoeq/zOJVmcg1NcyNdOZizvSzLXHTXXvFPbAFUihFQdDzh2rW54mIXaBJ5r/8ABgk4RMEw8+Pwnp5xJcS5kwIwJIzJBGVeH/XOFq5Jhw7osSq+6TqFp7pPIcNIlNbSk8GvvAU0oWTVe+GhHYw3GSlzFic4OPEkXtquqzshQyEK8iqnhz1/histOyViHh3EsAinugeh96vasWM6+FwBkFTlQHSvHTp+mUdrqkas7YmyJY6AcaclEScVLhkVJx5RmVs9nVqlksrS5i5lRiIcjhUMAK0pxiitMhpbFJilGH3WFD6cR1jf7LgmeJV8J0J+8NKgcR9co9Wu6ZMxaTJaOKfeUHTvEyHLPzylnDnSIrTwWK0xDQFj/j9Y2q3ez2ytkheUOIQggjl4gSPIwrT/AGXTJdWlTFmAZhTUMRy4gnzA7Rw4iN7Mz454qfdTU9Wh8hf2RucSELMCJjgYga5Ae6KcDnDBD2mkpVpr6/uXKLisM52j3G/KfoYxHZm7hOmDEKy0AZh8WgC+ZI8qxt1o9xvyn6QnbMXKJEqXiFGoGbqxAp31P9oiGpWWiW/bFlxZkK60rnXqT/APKO0x6imLX60j2JXClOfTpHObTQQtgpyfWtIFch3J4RS2S8DMfGBlMPnukBCV7kkjpSO1voylSciDizpQZVBPD9opX2lsspgA+M5AlBVQNK10IA4Ak5QdHO+EMAWmulYi2u81QEKe/SLyzXZLYAli4IqKGiEHMEUzPrEn7JLAoFoOQGUJT1sV8qyOQ0cn8zwZzab1djRJcxuylV82P7RYWS7ZjIWainkNYbpl2pwEeUsuE6QvZrJSWFwM1aSEeXyVN23bgAOZYnzi6+xriADGvGO0iWWOg78osZaU6nnxjlNErXl9FWs10KPhXMvT+SLZrBhNS5PThEyPsEaddUa1iKPO3aiy55m/4CCCCLCkIIIIACCCCAAggggAIIIIAOUyzqTWmfMa/wCY92OW2LCxqOEeoIotojP8xzTa62njten8ehxvayVUrwIhLtMvCj1OkPrzMQofWFXaSxmhI0OsZM6pVTw+meno1ENRXuh2iLs+CBU/DrEm0WRW6E0OXPge9Ytdi7iE2WZsz3PdAHGmpPThDnZ7FKT3ZajyFYvrpnncngotur+VrJm0qVMT3s0P3gKBTpnXJde0crffEspu5T1LOFcitOZFeI1jVZUwMDlzBFIQ9qrDZd+oly5csrnMZaKK9QMiQBWuucaEHhfEZ01n5S8uO1lpYp2A+Xnl9IuAedBlXoOf6wlWW/JVFSzl5gHvMiEk/wBXuqMudYYbDeCsrY1plWjEE00zA04RGV0CcKJ+h0n3mhyQhj5gZ5DvHJ5rIpmPQccKimXI5mOyS0MzJKMBUt8gPr6RxvyglUOZOncxRdbxlDFVOH8RQSL3adMdSqgIAcSmtak68tPnEuKy7rOiTpgTgqKTzYZsfU08os41tC80J/n+5XcsTZ5fQ9oXrxv6ziSFlTA05MyStDpQ0EMTaQhW3YW0OxYT5Yz5NEtRCcsbSCx2yVcN+NaGwN4QNW4f5r0hotVjsqKd5aGXgSMIGfHMGFi49iDKYtOm4+QWoXzBjrtFsrOtBGCciAZUOI9tIVdFrOpw/wBTlfGxMq0ism3s1cwszCUPYLQD0jlavZfISTX7Q7TsJOKgEutNMNK086xBT2e2ke7akHk/y5ReXXc14SvC1qlzE4q4c5dDqDFMtPqccMYjOpv4kQvZbazOs7ymfOUww1+B6kDyIb1EOJsb8GEJ9x7H2myzQ8q0SwlfEuAkslQSpNOmR4eZh2J6wvqNDa5uUY9llV6UUmyNjcaivlHqUC5phpzNIkIM4kARVVoZ7v8A6LCKNZ7QjVDEPmf6fU+IoAoI9QQRppJLCPNttvLCCFxi32p96bVXeJud2Jm43WFK48I3Z8W8xbzxUph4RV7y1hKy/tJtG6m78OJm63hQiXuajDUTcNN3lgxYs6QZJqvPn/f7+o7wQis94nHLO9BZFkLMCtQNLmSUa1Gnu41mzH7SteXex262499PlzlQvJcy1R2KKBOlTEwrUtVllzKAaODwjm4l4PHaHOCEezf6iok4t6wJsSzAcWJDWW02ZXitA6OPxAnIGOtns9qwTJmK0CYtklTEDGYVM9WmlkwaMWEuUGXWjn4oNxzwvqOcEK9/y56WazKrzi28Xeuizmcgy5pYsJXjC48OQOXhGgiHOa8RMpLxsrTLQULAgIVkzhLR66ymfdMpOVQRygyCryux0ghNk2q0Kk9ZEq0sSiqjznmlt85Ck4JiAIFxMxKOUog0rHmbOtO7lrOS00lrNRsBmh3mqU3LO8lWcq0skllBXHUHMAQbg8J+o6QQkzplsLNlPRmsqhFpOcLNZXUkuoEoupKk1FajKOFom3hhmY98MpSAos0n/YnSkmzaJ4v90PMYBcyiZE8DcdVP1H2CEuR9t3tKzWkPNs66TFZFEqSXcYvHgYmYGqaqyiueKGLZ2U62dA5mFziJ3hYtqQPezAoBHU8kJQ2rOSyiNbbPjUiJMEQsrjZHbInp9ROianBnDY681lI8iZkA9QeQbn5g5w1I4OYII6GEW+LqaZV5cwy3pSoHHUHrmBlHlbJMoCWUPxK4sNefOK4U3RisLcbfiVX/ABxeBi2lvkykKSqb0jXggOrHryHUGMzvGxsyk1xEg5tmCeZPeLm13RaWNVnqPLX5V+cVbbLW2jL9pllWrUFG48iKMD2Mdlp7m+IkobEuWU1ntc52SySZpecxp4QFlrz4VwganU8hodW2e2elyAULtNcqAzuczxNKZKK0y6cYTLh2anWZ1dZkvwkE0Bq1Pukngc+sPbXkK1CnrEPdbf8AX9i9WR9SbKqJkxm0IWnIAYsvUn1hT2jv1VtAWtQisx6H3V+QmHzi1tltmPWhAyy78zz/AMQlW7ZadMLtvkq51IbJRQU75fMxB6S6XDjx9iSsguck7Zi8xOaYBnhCljzdyzN8z8hDBFBstcDWUMGdWxAaV1FefeL+NfS1uupRf1/cUtlulkIIIIYKwggggAIIIIACCCPUtamON4WWclJRTbOkpaR0gghCUnJ5Zizm5ycmEEEERIhBBBAAQQQQAEEEEABBBBAAQQQQAEEEEABBBBAAQQQQAfI4OtDEiPExaiLap7ZDGmt2T56Zwgggh01QggggAIIIIACCCCAAggggAIIIIACCCCAAjvKGUEEUah/CKaxtQSPcEEEKGaEEEEABBBBAAQQQQAEEEEABBBBAAQQQQAEEEEABBBBAAQQQQAEEEEAEeYKGPMEEaEHmKZs1NuCbCCCCJFgQQQQAEEEEAH//2Q==" alt="Community" style="border:3px solid #7c5cff;">
+        <div>
+          <div style="font-weight:800">Community Engagement</div>
+          <div class="muted small">Gamified rewards increased reporting by 35%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  `
+}
+
+function aboutTemplate(){
+  return `
+  <section class="section wrap fade-in">
+    <h2>About CivicFix</h2>
+    <p class="muted">Local governments often struggle to detect and prioritize everyday civic issues. CivicFix bridges the gap by giving citizens a simple mobile-first tool to report issues and municipal teams a powerful dashboard to track, assign, and resolve them.
+        <br> <br>
+        We are a civic innovation initiative dedicated to empowering citizens and local governments through technology. Our mission is to make cities more responsive, transparent, and resilient by enabling real‑time crowdsourced reporting and resolution of civic issues.
+        </p><br><br>
+    
+
+        <div>  <B><I> <U> New Ideas & Future Enhancements </U> </I></B>  <BR> 
+
+<h4 style = "color:gray;"> Gamification & Civic Points: Reward active citizens with eco‑points, badges, or discounts on city services.<br>
+
+AI‑assisted Routing: Use computer vision and NLP to classify issues automatically.<br>
+
+Predictive Maintenance: Identify recurring hotspots and alert city teams before issues escalate.<br>
+
+Integration with IoT Sensors: Combine crowdsourced data with smart street sensors for early detection.<br>
+
+Open Data & APIs: Share anonymized data for researchers, civic tech startups, and NGOs to innovate further.<br>
+
+Community Engagement Layer: Neighborhood leaders or RWAs can validate, prioritize, and escalate issues.<br>
+</h4>
+
+</div>
+
+
+    <div>
+        
+    
+
+    <div style="display:flex;gap:18px;margin-top:18px;flex-wrap:wrap">
+      <div class="card" style="flex:1;min-width:260px">
+        <h3>Vision</h3>
+        <p class="muted">A world where urban maintenance is proactive, transparent, and equitable.</p>
+      </div>
+      <div class="card" style="flex:1;min-width:260px">
+        <h3>Mission</h3>
+        <p class="muted">Empower citizens, accelerate response times, and increase government accountability.</p>
+      </div>
+    </div>
+  </section>
+  `
+}
+
+function featuresTemplate(){
+  return `
+  <section class="section wrap fade-in">
+    <h2>Features</h2>
+    <div style="margin-top:14px" class="grid-3">
+      <div class="feature-card">
+        <h3>Offline capture & sync</h3>
+        <p class="muted">Work offline and sync automatically when connectivity returns.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Dedup & clustering</h3>
+        <p class="muted">Detect duplicate reports to reduce wasted effort.</p>
+      </div>
+      <div class="feature-card">
+        <h3>SLA & escalations</h3>
+        <p class="muted">Timers and escalation policies ensure SLAs are met.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:22px" class="card">
+      <h3>Integration & Extensibility</h3>
+      <p class="muted">Connect to 311, GIS layers, workforce management, and open data portals via secure APIs.</p>
+    </div>
+  </section>
+  `
+}
+
+function reportTemplate(){
+  return `
+  <section class="section wrap fade-in" aria-labelledby="report-title">
+    <h2 id="report-title">Report an Issue</h2>
+    <p class="muted">Submit a photo, pin the location and we’ll route it to the right department.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px">
+      <div class="card">
+        <form id="reportForm">
+          <label class="small">Category</label>
+          <select name="category" required style="padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit">
+            <option value="pothole">Pothole</option>
+            <option value="streetlight">Streetlight</option>
+            <option value="sanitation">Sanitation</option>
+            <option value="flooding">Flooding</option>
+          </select>
+
+          <div class="field">
+            <label class="small">Description</label>
+            <textarea name="desc" rows="4" placeholder="Describe the issue" required></textarea>
+          </div>
+
+          <div class="field">
+            <label class="small">Location (address or landmark)</label>
+            <input type="text" name="address" placeholder="e.g. Near Park Ave, Sector 5" required>
+            <div class="small muted">Or click 'Use my location' to fetch GPS coordinates (browser permission required).</div>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button type="button" class="btn" id="useGPS">Use my location</button>
+              <button type="button" class="btn-ghost" id="pickOnMap">Pick on map</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="small">Photo / Video</label>
+            <input type="file" id="media" accept="image/*,video/*">
+            <div id="preview" style="margin-top:12px"></div>
+          </div>
+
+          <div style="margin-top:12px">
+            <button class="btn" type="submit">Submit Report</button>
+            <div class="small muted" style="margin-top:8px">Your data is private. You can choose to report anonymously.</div>
+          </div>
+        </form>
+      </div>
+
+      <aside class="card">
+        <div style="font-weight:800">Map (preview)</div>
+        <div class="muted small">Click 'Pick on map' to choose exact pin. Replace placeholder with real map provider integration (Leaflet/Google Maps).</div>
+        <div id="miniMap" style="height:260px;margin-top:12px;border-radius:8px;background:url('https://images.unsplash.com/photo-1505765054636-2d3d2dcc84b6?q=80&w=1200&auto=format&fit=crop') center/cover"></div>
+        <div style="margin-top:12px" class="small muted">After submission the report will be routed and you'll receive status updates.</div>
+      </aside>
+    </div>
+  </section>
+  `
+}
+
+function contactTemplate(){
+  return `
+  <section class="section wrap fade-in">
+    <h2>Contact Us</h2>
+    <p class="muted">Questions, pilot requests, or integrations — we’re happy to talk.</p>
+    <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px">
+      <div class="card">
+        <form id="contactForm">
+          <div class="field"><label class="small">Name</label><input name="name" required></div>
+          <div class="field"><label class="small">Email</label><input type="email" name="email" required></div>
+          <div class="field"><label class="small">Message</label><textarea name="message" rows="6" required></textarea></div>
+          <div style="margin-top:12px"><button class="btn" type="submit">Send</button></div>
+        </form>
+      </div>
+
+      <aside class="card">
+        <div style="font-weight:800">Office</div>
+        <div class="muted small" style="margin-top:8px">CivicFix HQ<br/>123 Greenway Ave, City</div>
+        <div style="margin-top:12px"><strong>Email</strong><div class="muted small">hello@civicfix.example</div></div>
+      </aside>
+    </div>
+  </section>
+  `
+}
+
+function healthTemplate(){
+  return `
+  <section class="section wrap fade-in">
+    <h2>System Health</h2>
+    <p class="muted">Quick diagnostics for your backend services. Update the API URL below to point to your real health endpoint.</p>
+
+    <div style="display:flex;gap:12px;align-items:center;margin-top:16px">
+      <input id="healthUrl" type="text" value="http://localhost:3000/health" style="flex:1;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit">
+      <button class="btn" id="runHealth">Check</button>
+    </div>
+
+    <div id="healthResult" class="card" style="margin-top:16px">
+      <div class="muted">No check run yet.</div>
+    </div>
+  </section>
+  `
+}
+
+/* ---------- navigation helpers ---------- */
+
+function navigateTo(path){
+  renderRoute(path);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.addEventListener('click', (e)=>{
+  const link = e.target.closest('a[data-link], button[data-link], [data-link]');
+  if(link) {
+    e.preventDefault();
+    const href = link.getAttribute('href') || link.dataset.href || link.dataset.link;
+    if(href) navigateTo(href.startsWith('/') ? href : '/'+href);
+  }
+});
+
+window.onpopstate = ()=>{
+  renderRoute(location.pathname);
+};
+
+/* initial render - support deep links */
+renderRoute(location.pathname);
+
+/* ---------- page-level scripts (callbacks) ---------- */
+
+function runPageScripts(path){
+  // counters
+  document.querySelectorAll('.num').forEach(el=>{
+    const target = +el.dataset.target || 0;
+    if(target && !el.__counted){
+      el.__counted = true;
+      animateCount(el, target, 900);
+    }
+  });
+
+  // small responsive menu
+  const hamb = document.getElementById('hamb');
+  if(hamb){
+    hamb.onclick = ()=> {
+      const nav = document.getElementById('mainNav');
+      if(nav.style.display === 'flex') nav.style.display = '';
+      else nav.style.display = 'flex';
+    }
+  }
+
+  // run script per route
+  if(path === '/report'){
+    setupReportForm();
+  } else if(path === '/contact'){
+    setupContactForm();
+  } else if(path === '/health'){
+    setupHealth();
+  }
+}
+
+/* ---------- utilities ---------- */
+
+function animateCount(el, target, duration=800){
+  const start = +el.textContent || 0;
+  const startTime = performance.now();
+  function step(now){
+    const t = Math.min(1, (now - startTime)/duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const val = Math.round(start + (target - start)*eased);
+    el.textContent = val;
+    if(t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ---------- report form handling (client-side prototype) ---------- */
+
+function setupReportForm(){
+  const form = document.getElementById('reportForm');
+  if(!form) return;
+  const media = document.getElementById('media');
+  const preview = document.getElementById('preview');
+  document.getElementById('useGPS').onclick = async ()=>{
+    if(!navigator.geolocation) { alert('Geolocation not supported'); return; }
+    navigator.geolocation.getCurrentPosition(pos=>{
+      const coords = pos.coords;
+      form.address.value = `${coords.latitude.toFixed(6)}, ${coords.longitude.toFixed(6)} (GPS)`;
+    }, err => alert('GPS error: '+err.message));
+  };
+  document.getElementById('pickOnMap').onclick = ()=> alert('Map picker placeholder — integrate Leaflet/Google Maps here.');
+
+  media.onchange = (e)=>{
+    preview.innerHTML = '';
+    const file = e.target.files[0];
+    if(!file) return;
+    if(file.type.startsWith('image/')){
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(file);
+      img.style.maxWidth='100%'; img.style.borderRadius='8px';
+      preview.appendChild(img);
+    } else {
+      const p = document.createElement('div'); p.textContent = 'Video selected (preview not shown)';
+      preview.appendChild(p);
+    }
+  };
+
+  form.onsubmit = async (ev)=>{
+    ev.preventDefault();
+    const data = new FormData(form);
+    // In a real app: request signed upload url -> upload media -> POST report metadata to backend
+    // Here we mock a success flow:
+    const fakeId = 'RPT-'+Math.floor(Math.random()*90000+10000);
+    alert('Report submitted — ref: '+fakeId+'\n(This is a frontend demo. Wire to your backend API to persist.)');
+    form.reset(); preview.innerHTML='';
+  };
+}
+
+/* ---------- contact form ---------- */
+
+function setupContactForm(){
+  const f = document.getElementById('contactForm');
+  if(!f) return;
+  f.onsubmit = (ev)=>{
+    ev.preventDefault();
+    alert('Thanks! Your message has been queued for our team. (Demo only)');
+    f.reset();
+  };
+}
+
+/* ---------- health check (client fetch demo) ---------- */
+
+function setupHealth(){
+  const btn = document.getElementById('runHealth');
+  const urlInput = document.getElementById('healthUrl');
+  const out = document.getElementById('healthResult');
+  btn.onclick = async ()=>{
+    const url = urlInput.value.trim();
+    out.innerHTML = '<div class="muted">Checking... (this will call your backend)</div>';
+    try {
+      const res = await fetch(url, {mode: 'cors'});
+      if(!res.ok) throw new Error('Status '+res.status);
+      const json = await res.json();
+      out.innerHTML = `<div style="font-weight:800;color:var(--accent)">API: Online</div>
+        <div class="small muted">DB: ${json.db ? 'OK' : 'Error'}</div>
+        <div class="small muted">Redis: ${json.redis || 'n/a'}</div>
+        <pre style="margin-top:8px;background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;color:var(--muted);font-size:13px">${escapeHtml(JSON.stringify(json,null,2))}</pre>`;
+    } catch(err){
+      out.innerHTML = `<div style="font-weight:800;color:#ff7b7b">API: Error</div><div class="small muted">${escapeHtml(String(err))}</div>`;
+    }
+  };
+}
+
+/* ---------- helpers ---------- */
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+/* expose navigate for buttons */
+window.navigateTo = function(path){ renderRoute(path); window.scrollTo({top:0,behavior:'smooth'}) };
+
+/* set year */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* keyboard accessible focus outline improvements */
+document.addEventListener('keyup', (e)=>{ if(e.key === 'Tab') document.body.classList.add('show-focus'); });
+
+</script>
+    </body>
+</html>

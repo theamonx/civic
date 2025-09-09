@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixMyCity | Home</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts -->
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .font-heading { font-family: 'Raleway', sans-serif; }
+
+    @keyframes fade-in { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+    .animate-fade-in { animation: fade-in 1.2s ease-in-out; }
+
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .animate-bounce { animation: bounce 1.5s infinite; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white flex flex-col min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-black bg-opacity-80 px-6 py-4 flex justify-between items-center shadow-lg sticky top-0 z-50">
+    <h1 class="text-3xl font-extrabold font-heading tracking-wide text-yellow-400 animate-pulse">🏙️ FixMyCity</h1>
+    <ul class="flex space-x-6 font-semibold">
+      <li><a href="index.html" class="hover:text-yellow-400 transition">🏠 Home</a></li>
+      <li><a href="report.html" class="hover:text-yellow-400 transition">📝 Report</a></li>
+      <li><a href="my-reports.html" class="hover:text-yellow-400 transition">📂 My Reports</a></li>
+      <li><a href="notifications.html" class="hover:text-yellow-400 transition">🔔 Notifications</a></li>
+      <li><a href="profile.html" class="hover:text-yellow-400 transition">👤 Profile</a></li>
+      <li><a href="map.html" class="hover:text-yellow-400 transition">🗺 Map</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+<section class="relative flex flex-col items-center justify-center text-center py-32 px-6 animate-fade-in" 
+         style="background-image: url(https://tse1.mm.bing.net/th/id/OIP.IJj8P4OUiSsGLFSwrOjE1QHaEo?pid=Api&P=0&h=180); 
+                background-size: cover; 
+                background-position: center;">
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 bg-black bg-opacity-60 rounded-xl"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-3xl">
+    <h2 class="text-5xl md:text-6xl font-extrabold font-heading mb-6 text-yellow-400 drop-shadow-lg animate-bounce">
+      💡 Report. Track. Fix.
+    </h2>
+    <p class="text-lg md:text-xl text-gray-200 mb-8">
+      FixMyCity empowers citizens to report civic issues 🚧 in real-time, track their progress 📊, 
+      and help make your city 🌍 a better place to live!
+    </p>
+    <a href="report.html"
+      class="px-8 py-4 bg-yellow-400 text-black font-bold rounded-xl shadow-xl hover:scale-110 transform transition">
+      🚀 Report an Issue
+    </a>
+  </div>
+</section>
+
+
+  <!-- Live Stats -->
+  <section class="px-6 py-12 bg-gray-800 bg-opacity-70">
+    <h3 class="text-3xl font-heading font-bold text-center mb-10">📊 Live Stats</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+      <div class="p-6 bg-gradient-to-r from-green-500 to-green-700 rounded-xl shadow-lg hover:scale-105 transition">
+        <p class="text-4xl font-extrabold">152</p>
+        <p class="text-lg">✅ Issues Resolved This Month</p>
+      </div>
+      <div class="p-6 bg-gradient-to-r from-blue-500 to-blue-700 rounded-xl shadow-lg hover:scale-105 transition">
+        <p class="text-4xl font-extrabold">45</p>
+        <p class="text-lg">📍 Active Reports</p>
+      </div>
+      <div class="p-6 bg-gradient-to-r from-pink-500 to-pink-700 rounded-xl shadow-lg hover:scale-105 transition">
+        <p class="text-4xl font-extrabold">12h</p>
+        <p class="text-lg">⚡ Avg. Resolution Time</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="px-6 py-12 bg-gray-900 bg-opacity-70 rounded-xl mx-6 md:mx-20 mt-6 flex flex-col md:flex-row items-center gap-8 fade-in-up">
+    <!-- Image -->
+    <div class="md:w-1/2 flex justify-center">
+      <img src=https://tse2.mm.bing.net/th/id/OIP.hN-XAzGlnuQdk2n1dDLkpgHaCv?pid=Api&P=0&h=180
+           alt="Smart City Street" 
+           class="rounded-2xl shadow-lg border border-gray-700 w-full md:w-auto">
+    </div>
+    <!-- Description -->
+    <div class="md:w-1/2 text-center md:text-left">
+      <h3 class="text-3xl font-heading font-bold text-yellow-400 mb-4">🏙️ About FixMyCity</h3>
+      <p class="text-gray-300 text-lg">
+        FixMyCity is a citizen-centric platform that empowers people to report civic issues in real-time 🚧. 
+        From potholes and streetlights to garbage and infrastructure problems, users can track the status of every report 📊. 
+        Our goal is to make cities smarter, cleaner, and safer 🌍, leveraging technology to connect citizens and authorities seamlessly.
+      </p>
+    </div>
+  </section>
+
+  <!-- Quick Links -->
+  <section class="px-6 py-16 flex-grow">
+    <h3 class="text-3xl font-heading font-bold text-center mb-10">🔗 Quick Links</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <a href="report.html" class="p-6 bg-gray-900 rounded-xl shadow-lg hover:bg-gray-700 transition transform hover:-translate-y-2 block">
+        <p class="text-4xl mb-3">📝</p>
+        <h4 class="font-bold text-xl mb-2">Report an Issue</h4>
+        <p class="text-gray-400">Capture problems instantly 📸 with photo, audio, or video.</p>
+      </a>
+      <a href="my-reports.html" class="p-6 bg-gray-900 rounded-xl shadow-lg hover:bg-gray-700 transition transform hover:-translate-y-2 block">
+        <p class="text-4xl mb-3">📂</p>
+        <h4 class="font-bold text-xl mb-2">My Reports</h4>
+        <p class="text-gray-400">Track your submitted reports 🔎 and view their progress.</p>
+      </a>
+      <a href="map.html" class="p-6 bg-gray-900 rounded-xl shadow-lg hover:bg-gray-700 transition transform hover:-translate-y-2 block">
+        <p class="text-4xl mb-3">🗺️</p>
+        <h4 class="font-bold text-xl mb-2">Issue Map</h4>
+        <p class="text-gray-400">View hotspots 🌍 of reported problems across the city.</p>
+      </a>
+      <a href="profile.html" class="p-6 bg-gray-900 rounded-xl shadow-lg hover:bg-gray-700 transition transform hover:-translate-y-2 block">
+        <p class="text-4xl mb-3">👤</p>
+        <h4 class="font-bold text-xl mb-2">Profile</h4>
+        <p class="text-gray-400">Manage your account, update details, and preferences.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black bg-opacity-90 py-8 text-center">
+    <p class="font-heading text-gray-400">© 2025 FixMyCity | Team Contacts:  
+      👩‍💻 Aman • 👨‍💻 Prashant• 👩‍💻 Tisha • 👨‍💻 Nandani 👩‍💻 Namrata• 👨‍💻 Deepak| 📧 fixmycity@gmail.com</p>
+  </footer>
+
+  <!-- Small Animations -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("section").forEach(sec => sec.classList.add("animate-fade-in"));
+    });
+  </script>
+
+  <!-- Tailwind Animation Extension -->
+  <style>
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fade-in 1.2s ease-in-out;
+    }
+  </style>
+</body>
+</html>

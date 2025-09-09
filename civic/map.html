@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixMyCity | Map</title>
+ <link rel="stylesheet" href="style.css">
+
+  <!-- Leaflet CSS + JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .font-heading { font-family: 'Raleway', sans-serif; }
+    #map { height: 80vh; border-radius: 12px; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white flex flex-col min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-black bg-opacity-80 px-6 py-4 flex justify-between items-center shadow-lg sticky top-0 z-50">
+    <h1 class="text-3xl font-extrabold font-heading tracking-wide text-yellow-400 animate-pulse">🏙️ FixMyCity</h1>
+    <ul class="flex space-x-6 font-semibold">
+      <li><a href="index.html" class="hover:text-yellow-400 transition">🏠 Home</a></li>
+      <li><a href="report.html" class="hover:text-yellow-400 transition">📝 Report</a></li>
+      <li><a href="my-reports.html" class="hover:text-yellow-400 transition">📂 My Reports</a></li>
+      <li><a href="notifications.html" class="hover:text-yellow-400 transition">🔔 Notifications</a></li>
+      <li><a href="map.html" class="text-yellow-400 font-bold">🗺️ Map</a></li>
+      
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="text-center py-8">
+    <h2 class="text-4xl md:text-5xl font-extrabold font-heading mb-2 text-yellow-400 drop-shadow-lg">🗺️ Interactive Map</h2>
+    <p class="text-lg text-gray-300">Explore reported problems across your city. Tap a pin 📍 to view details and upvote 👍.</p>
+  </section>
+
+  <!-- Map -->
+  <div id="map" class="mx-6 mb-10 shadow-lg"></div>
+
+  <!-- Footer -->
+  <footer class="bg-black bg-opacity-90 py-6 text-center mt-auto">
+    <p class="font-heading text-gray-400">
+      © 2025 FixMyCity | Built for civic engagement 💛
+    </p>
+  </footer>
+
+  <!-- JS Script for Map -->
+  <script>
+    // Initialize Map (centered on Delhi, India for demo)
+    const map = L.map('map').setView([28.6139, 77.2090], 12);
+
+    // Dark tile layer
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/">OSM</a>'
+    }).addTo(map);
+
+    // Demo issues data
+    const issues = [
+      {
+        coords: [28.61, 77.23],
+        title: "🚧 Pothole near Bus Stop",
+        desc: "Large pothole blocking traffic.",
+        upvotes: 12
+      },
+      {
+        coords: [28.60, 77.20],
+        title: "💡 Streetlight Outage",
+        desc: "Street completely dark after 7PM.",
+        upvotes: 7
+      },
+      {
+        coords: [28.62, 77.19],
+        title: "🗑️ Overflowing Garbage Bin",
+        desc: "Trash not collected for 3 days.",
+        upvotes: 15
+      }
+    ];
+
+    // Add markers
+    issues.forEach((issue, i) => {
+      const marker = L.marker(issue.coords).addTo(map);
+
+      // Popup with Upvote button
+      const popupContent = `
+        <div class="text-black">
+          <h3 class="font-bold text-lg">${issue.title}</h3>
+          <p>${issue.desc}</p>
+          <button 
+            id="upvote-${i}" 
+            class="bg-yellow-400 mt-2 px-3 py-1 rounded font-semibold hover:bg-yellow-300 transition"
+          >
+            👍 Upvote (<span id="count-${i}">${issue.upvotes}</span>)
+          </button>
+        </div>
+      `;
+      marker.bindPopup(popupContent);
+
+      // Handle Upvotes
+      marker.on("popupopen", () => {
+        document.getElementById(`upvote-${i}`).onclick = () => {
+          const countEl = document.getElementById(`count-${i}`);
+          countEl.textContent = parseInt(countEl.textContent) + 1;
+        };
+      });
+    });
+  </script>
+</body>
+</html>

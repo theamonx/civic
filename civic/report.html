@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixMyCity | Report an Issue</title>
+<link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .font-heading { font-family: 'Raleway', sans-serif; }
+  </style>
+</head>
+<body class="bg-cover bg-center min-h-screen flex flex-col" style="background-image: url();">
+
+  <!-- Navbar -->
+  <nav class="bg-black bg-opacity-60 text-white px-6 py-4 flex justify-between items-center shadow-md">
+    <h1 class="text-2xl font-extrabold font-heading tracking-wide">🏙️ FixMyCity</h1>
+    <ul class="flex space-x-6 font-semibold">
+      <li><a href="index.html" class="hover:text-yellow-400 transition">Home</a></li>
+      <li><a href="report.html" class="text-yellow-400 font-bold">Report</a></li>
+      <li><a href="my-reports.html" class="hover:text-yellow-400 transition">My Reports</a></li>
+      <li><a href="notifications.html" class="hover:text-yellow-400 transition">Notifications</a></li>
+      
+      <li><a href="profile.html" class="hover:text-yellow-400 transition">👤 Profile</a></li>
+      <li><a href="map.html" class="hover:text-yellow-400 transition">🗺 Map</a></li>
+
+    </ul>
+  </nav>
+
+  <!-- Report Section -->
+  <section class="flex-grow flex items-center justify-center px-6 py-12">
+    <div class="bg-white bg-opacity-90 backdrop-blur-md p-8 rounded-2xl shadow-2xl w-full max-w-3xl animate__animated animate__fadeInUp">
+      <h2 class="text-3xl font-heading font-bold text-center text-gray-800 mb-6">📢 Report an Issue</h2>
+      <p class="text-center text-gray-600 mb-8">Help us make the city better! Upload details, photos, or even voice and video.</p>
+
+      <form class="space-y-6">
+        <!-- Upload Photo -->
+        <div>
+          <label class="block text-lg font-heading text-gray-700 mb-2">📸 Upload Photo</label>
+          <input type="file" accept="image/*" capture="camera"
+            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none" 
+            onchange="previewFile(event, 'photoPreview')" />
+          <img id="photoPreview" class="mt-3 w-40 rounded-lg shadow-md hidden" />
+        </div>
+
+        <!-- Upload Audio -->
+        <div>
+          <label class="block text-lg font-heading text-gray-700 mb-2">🎤 Upload Audio</label>
+          <input type="file" accept="audio/*" capture="microphone"
+            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:outline-none"
+            onchange="previewAudio(event, 'audioPreview')" />
+          <audio id="audioPreview" controls class="mt-3 hidden w-full"></audio>
+        </div>
+
+        <!-- Upload Video -->
+        <div>
+          <label class="block text-lg font-heading text-gray-700 mb-2">🎥 Upload Video</label>
+          <input type="file" accept="video/*" capture="camcorder"
+            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-yellow-500 focus:outline-none"
+            onchange="previewVideo(event, 'videoPreview')" />
+          <video id="videoPreview" controls class="mt-3 hidden w-full rounded-lg"></video>
+        </div>
+
+        <!-- Location -->
+        <div>
+          <label class="block text-lg font-heading text-gray-700 mb-2">📍 Location</label>
+          <input id="location" type="text" placeholder="Fetching location..."
+            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        </div>
+
+        <!-- Issue Type -->
+        <div>
+          <label class="block text-lg font-heading text-gray-700 mb-2">⚡ Issue Type</label>
+          <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <option>Pothole</option>
+            <option>Streetlight</option>
+            <option>Garbage</option>
+            <option>Water Leakage</option>
+            <option>Others</option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="block text-lg font-heading text-gray-700 mb-2">📝 Description</label>
+          <textarea rows="3" placeholder="Write a short description..."
+            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-pink-500 focus:outline-none"></textarea>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit"
+          class="w-full py-3 px-6 rounded-lg bg-gradient-to-r from-green-400 to-blue-500 text-white font-bold text-lg shadow-lg hover:scale-105 transform transition">
+          🚀 Submit Report
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black bg-opacity-70 text-white py-6 text-center">
+    <p class="font-heading">© 2025 FixMyCity | 👩‍💻 Aman • 👨‍💻 Prashant• 👩‍💻 Tisha • 👨‍💻 Nandani 👩‍💻 Namrata• 👨‍💻 Deepak| 📧 fixmycity@gmail.com</p>
+  </footer>
+
+  <!-- JS for Previews + Location -->
+  <script>
+    function previewFile(event, previewId) {
+      const output = document.getElementById(previewId);
+      output.src = URL.createObjectURL(event.target.files[0]);
+      output.classList.remove("hidden");
+    }
+    function previewAudio(event, previewId) {
+      const output = document.getElementById(previewId);
+      output.src = URL.createObjectURL(event.target.files[0]);
+      output.classList.remove("hidden");
+    }
+    function previewVideo(event, previewId) {
+      const output = document.getElementById(previewId);
+      output.src = URL.createObjectURL(event.target.files[0]);
+      output.classList.remove("hidden");
+    }
+    // Auto Fetch Location
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition((pos) => {
+        document.getElementById("location").value =
+          pos.coords.latitude.toFixed(5) + ", " + pos.coords.longitude.toFixed(5);
+      });
+    }
+  </script>
+</body>
+</html>

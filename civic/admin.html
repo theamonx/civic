@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>FixMyCity | Admin Dashboard</title>
+
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+  color: white;
+}
+.font-heading { font-family: 'Montserrat', sans-serif; }
+
+/* Glass cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border-radius: 1rem;
+  padding: 1rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.glass-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+
+/* Buttons */
+.btn-green { background-color: #16a34a; color: white; padding: 0.5rem 1rem; border-radius: 0.75rem; font-weight: 600; transition: 0.2s;}
+.btn-green:hover { background-color: #15803d; }
+.btn-red { background-color: #dc2626; color: white; padding: 0.5rem 1rem; border-radius: 0.75rem; font-weight: 600; transition: 0.2s;}
+.btn-red:hover { background-color: #b91c1c; }
+
+/* Scrollable lists */
+#problemList, #workQueue { scrollbar-width: thin; scrollbar-color: #2563eb transparent; }
+#problemList::-webkit-scrollbar, #workQueue::-webkit-scrollbar { width: 6px; }
+#problemList::-webkit-scrollbar-thumb, #workQueue::-webkit-scrollbar-thumb { background-color: #2563eb; border-radius: 3px; }
+
+/* Animated header emoji */
+.animate-pulse-emoji { display: inline-block; animation: pulse 1.2s infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+/* Fade-in */
+.fade-in-up { opacity: 0; transform: translateY(20px); animation: fadeInUp 1s forwards; }
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+/* Images in cards */
+.card-img { width: 40px; height: 40px; border-radius: 0.5rem; margin-right: 0.75rem; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- Header -->
+<header class="bg-gradient-to-r from-primary to-blue-700 text-white shadow-lg fixed top-0 w-full z-50">
+  <div class="container mx-auto flex justify-between items-center p-4">
+    <h1 class="text-2xl font-heading font-bold">🛠 <span class="animate-pulse-emoji">FixMyCity</span> Admin</h1>
+    <button class="bg-white text-primary px-4 py-1 rounded-full font-semibold shadow hover:bg-gray-100 transition">Logout</button>
+  </div>
+</header>
+
+<main class="pt-24 pb-24 px-4 flex flex-col gap-6">
+
+  <!-- Analytics Cards -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 fade-in-up">
+    <div class="glass-card text-center p-4">
+      <img src="https://img.icons8.com/ios-glyphs/30/ffffff/open.png" class="mx-auto mb-2"/>
+      <h3 class="font-heading text-xl text-primary">124</h3>
+      <p class="text-gray-300 text-sm">Open Issues</p>
+    </div>
+    <div class="glass-card text-center p-4">
+      <img src="https://img.icons8.com/ios-glyphs/30/ffffff/checkmark.png" class="mx-auto mb-2"/>
+      <h3 class="font-heading text-xl text-secondary">340</h3>
+      <p class="text-gray-300 text-sm">Resolved</p>
+    </div>
+    <div class="glass-card text-center p-4">
+      <img src="https://img.icons8.com/ios-glyphs/30/ffffff/time.png" class="mx-auto mb-2"/>
+      <h3 class="font-heading text-xl text-yellow-400">18 hrs</h3>
+      <p class="text-gray-300 text-sm">Avg Resolution</p>
+    </div>
+    <div class="glass-card text-center p-4">
+      <img src="https://img.icons8.com/ios-glyphs/30/ffffff/error.png" class="mx-auto mb-2"/>
+      <h3 class="font-heading text-xl text-danger">12</h3>
+      <p class="text-gray-300 text-sm">Overdue</p>
+    </div>
+  </section>
+
+  <!-- Issue Trends Chart -->
+  <section class="glass-card p-4 fade-in-up">
+    <h2 class="font-heading text-lg mb-4">📊 Issue Trends</h2>
+    <canvas id="issueChart" class="w-full h-48"></canvas>
+  </section>
+
+  <!-- Upvoted Problems -->
+  <section class="glass-card p-4 fade-in-up">
+    <h2 class="font-heading text-lg mb-3">📣 Upvoted Problems</h2>
+    <div id="problemList" class="space-y-3 max-h-64 overflow-y-auto">
+      <div class="p-3 rounded-xl border border-gray-700 bg-gray-900 shadow flex items-center justify-between">
+        <div class="flex items-center">
+          <img src="https://img.icons8.com/ios/50/ffffff/pothole.png" class="card-img"/>
+          <div>
+            <h3 class="font-heading text-gray-100">Pothole on Main Street 🕳️</h3>
+            <p class="text-xs text-gray-400">Votes: 120 | Ward 1</p>
+          </div>
+        </div>
+        <select class="px-2 py-1 rounded border border-gray-600 bg-gray-800 text-white" onchange="assignDepartment(this)">
+          <option value="">Assign Dept</option>
+          <option value="Roads">Roads 🛣️</option>
+          <option value="Lighting">Streetlight 💡</option>
+          <option value="Sanitation">Garbage 🗑️</option>
+        </select>
+      </div>
+      <div class="p-3 rounded-xl border border-gray-700 bg-gray-900 shadow flex items-center justify-between">
+        <div class="flex items-center">
+          <img src="https://img.icons8.com/ios/50/ffffff/street-light.png" class="card-img"/>
+          <div>
+            <h3 class="font-heading text-gray-100">Streetlight not working - Park Ave 💡</h3>
+            <p class="text-xs text-gray-400">Votes: 95 | Ward 2</p>
+          </div>
+        </div>
+        <select class="px-2 py-1 rounded border border-gray-600 bg-gray-800 text-white" onchange="assignDepartment(this)">
+          <option value="">Assign Dept</option>
+          <option value="Roads">Roads 🛣️</option>
+          <option value="Lighting">Streetlight 💡</option>
+          <option value="Sanitation">Garbage 🗑️</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Queue / Tracking -->
+  <section class="glass-card p-4 fade-in-up">
+    <h2 class="font-heading text-lg mb-3">📋 Work Queue</h2>
+    <div id="workQueue" class="space-y-3 max-h-64 overflow-y-auto">
+      <div class="p-3 rounded-xl border border-gray-700 bg-gray-900 shadow flex justify-between items-center">
+        <div>
+          <h3 class="font-heading text-gray-100">Garbage - Market Road 🗑️</h3>
+          <p class="text-xs text-gray-400">Submitted 1d ago | Ward 3 | Dept: Sanitation</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn-green text-sm" onclick="markResolved(this)">✅ Resolve</button>
+          <button class="btn-red text-sm" onclick="deleteIssue(this)">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-black bg-opacity-90 py-8 text-center">
+  <p class="font-heading text-gray-400">© 2025 FixMyCity | Team: 👩‍💻 Ananya • 👨‍💻 Rohan • 👩‍💻 Tisha • 👨‍💻 Aarav | 📧 <a href="mailto:fixmycity@gmail.com" class="text-accent">fixmycity@gmail.com</a></p>
+</footer>
+
+<!-- Scripts -->
+<script>
+function assignDepartment(select) {
+  const dept = select.value;
+  if(dept) alert(`Assigned to ${dept} department`);
+}
+
+function markResolved(btn) {
+  const item = btn.closest('div');
+  item.querySelector('p').innerText += " | Status: Resolved";
+  btn.disabled = true;
+  btn.innerText = "Resolved";
+  btn.classList.replace('btn-green', 'bg-gray-600');
+}
+
+function deleteIssue(btn) {
+  const item = btn.closest('div');
+  item.remove();
+}
+
+// Chart.js example
+const ctx = document.getElementById('issueChart').getContext('2d');
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    datasets: [
+      { label: 'Reported', data: [12,19,8,15,20,25,18], borderColor: '#2563eb', backgroundColor:'rgba(37,99,235,0.2)', tension:0.4, fill:true, pointBackgroundColor:'#2563eb' },
+      { label: 'Resolved', data: [5,12,6,10,15,18,16], borderColor: '#16a34a', backgroundColor:'rgba(22,163,74,0.2)', tension:0.4, fill:true, pointBackgroundColor:'#16a34a' }
+    ]
+  },
+  options: {
+    responsive:true,
+    plugins:{legend:{labels:{color:'white'}}},
+    scales:{
+      x:{ticks:{color:'white'}, grid:{color:'rgba(255,255,255,0.1)'}},
+      y:{ticks:{color:'white'}, grid:{color:'rgba(255,255,255,0.1)'}}
+    }
+  }
+});
+</script>
+
+</body>
+</html>

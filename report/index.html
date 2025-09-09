@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+
+<body class="relative h-max">
+    <nav id="navbar" class="absolute w-full z-50">
+        
+    </nav>
+    <script src="/components/navbar.js"></script>
+    <!-- Video Carousels -->
+    <section class="overflow-hidden relative">
+        <div id="carousel" class="flex bg-black h-[90vh] md:h-screen justify-start">
+            <div class="block bg-black overflow-hidden">
+                <div class="h-full w-full relative oveflow-hidden">
+                    <img src="/assets/slides/1.jpg" alt="Video Background" class="w-screen h-full object-cover animate-slow-zoom">
+                    <div class="absolute top-0 left-0 w-full h-full text-center backdrop-brightness-[60%] flex flex-col gap-4 justify-center items-center ">
+                        <h1 class="text-4xl md:text-6xl font-poppins font-bold text-white">Bhutan</h1>
+                        <p class="text-sm md:text-md font-bold text-white font-poppins">A PEACEFUL AND SPIRITUAL GATEWAY</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div
+            class="absolute w-full top-0 left-0 flex flex-col items-center justify-end gap-10 md:gap-20 h-full">
+            <div class="absolute left-8 bottom-8 w-32 h-16 ">
+                <img src="/assets/images/pngfind.com-five-stars-png-31594.png" alt="five-star-ratings" class="w-full h-full object-contain">
+            </div>
+
+            <div class="absolute top-1/2 -translate-y-1/2 left-0 gap-5 p-2 flex flex-col">
+                <div>
+                <a href="https://www.instagram.com/awaratrippyofficial_1/" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="1830 198 36 36" class="min-w-fit h-5 md:h-8 bg-white rounded-md"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" version="1.1">
+                        <g id="shape-da312d07-c748-80c2-8006-7ae61bca0ebe">
+                            <defs></defs>
+                            <g id="fills-da312d07-c748-80c2-8006-7ae61bca0ebe">
+                                <path
+                                    d="M1848.000,211.714C1845.633,211.715,1843.715,213.634,1843.715,216.001C1843.716,218.368,1845.635,220.287,1848.002,220.286C1850.369,220.286,1852.288,218.367,1852.288,216.000C1852.286,213.633,1850.367,211.715,1848.000,211.714ZZM1858.021,208.419C1857.580,207.301,1856.695,206.417,1855.578,205.975C1853.890,205.309,1849.872,205.459,1848.000,205.459C1846.128,205.459,1842.114,205.304,1840.422,205.975C1839.304,206.417,1838.419,207.301,1837.978,208.419C1837.312,210.107,1837.461,214.128,1837.461,215.999C1837.461,217.870,1837.312,221.887,1837.981,223.580C1838.422,224.698,1839.307,225.583,1840.425,226.024C1842.112,226.690,1846.130,226.540,1848.003,226.540C1849.876,226.540,1853.889,226.696,1855.581,226.024C1856.699,225.583,1857.583,224.698,1858.025,223.580C1858.696,221.893,1858.541,217.871,1858.541,216.000C1858.541,214.129,1858.696,210.113,1858.021,208.419ZZM1848.000,222.589C1844.361,222.589,1841.411,219.639,1841.411,216.000C1841.411,212.361,1844.361,209.411,1848.000,209.411C1851.639,209.411,1854.589,212.361,1854.589,216.000C1854.591,217.748,1853.898,219.425,1852.662,220.662C1851.425,221.898,1849.748,222.591,1848.000,222.589ZZM1854.861,210.672C1854.239,210.673,1853.678,210.298,1853.439,209.723C1853.201,209.149,1853.332,208.487,1853.772,208.047C1854.212,207.607,1854.874,207.475,1855.448,207.713C1856.023,207.951,1856.398,208.512,1856.398,209.134C1856.400,209.542,1856.239,209.934,1855.951,210.223C1855.663,210.513,1855.272,210.675,1854.861,210.672ZZM1862.143,198.000L1833.857,198.000C1831.727,198.000,1830.000,199.727,1830.000,201.857L1830.000,230.143C1830.000,232.273,1831.727,234.000,1833.857,234.000L1862.143,234.000C1864.273,234.000,1866.000,232.273,1866.000,230.143L1866.000,201.857C1866.000,199.727,1864.273,198.000,1862.143,198.000ZZM1860.767,221.304C1860.663,223.363,1860.193,225.188,1858.690,226.688C1857.186,228.187,1855.363,228.667,1853.306,228.765C1851.184,228.884,1844.821,228.884,1842.699,228.765C1840.639,228.661,1838.821,228.190,1837.315,226.688C1835.809,225.185,1835.336,223.359,1835.238,221.304C1835.118,219.181,1835.118,212.817,1835.238,210.696C1835.341,208.637,1835.806,206.812,1837.315,205.313C1838.824,203.813,1840.647,203.339,1842.699,203.241C1844.821,203.121,1851.184,203.121,1853.306,203.241C1855.366,203.345,1857.190,203.815,1858.690,205.318C1860.190,206.821,1860.669,208.647,1860.767,210.706C1860.887,212.821,1860.887,219.179,1860.767,221.304ZZ"
+                                    style="fill:#d5266c;fill-opacity:1"></path>
+                            </g>
+                        </g>
+                    </svg>
+                </a>
+                </div>
+    
+                <!-- avg: facebook -->
+                <div>
+                <a href="https://www.facebook.com/share/19feZ2oqej/" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="1926.5 201 36 36" class="min-w-fit h-5 md:h-8 bg-white rounded-md"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" version="1.1">
+                        <g id="shape-da312d07-c748-80c2-8006-7ae58ce1249c">
+                            <defs></defs>
+                            <g id="fills-da312d07-c748-80c2-8006-7ae58ce1249c">
+                                <path
+                                    d="M1958.643,201.000L1930.357,201.000C1928.227,201.000,1926.500,202.727,1926.500,204.857L1926.500,233.143C1926.500,235.273,1928.227,237.000,1930.357,237.000L1941.386,237.000L1941.386,224.761L1936.324,224.761L1936.324,219.000L1941.386,219.000L1941.386,214.609C1941.386,209.615,1944.359,206.856,1948.913,206.856C1951.094,206.856,1953.375,207.245,1953.375,207.245L1953.375,212.147L1950.862,212.147C1948.386,212.147,1947.614,213.684,1947.614,215.259L1947.614,219.000L1953.141,219.000L1952.257,224.761L1947.614,224.761L1947.614,237.000L1958.643,237.000C1960.773,237.000,1962.500,235.273,1962.500,233.143L1962.500,204.857C1962.500,202.727,1960.773,201.000,1958.643,201.000ZZ"
+                                    style="fill:#0a68bb"></path>
+                            </g>
+                        </g>
+                    </svg>
+                </a>
+                </div>
+    
+                <!-- svg: whatsapp -->
+                <div>
+                <a href="https://wa.me/message/AGB6UCAGZTKVP1" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="2023 201 36 36" class="min-w-fit h-5 md:h-8 bg-white rounded-md"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" version="1.1">
+                        <g id="shape-da312d07-c748-80c2-8006-7ae5282b0ab7">
+                            <defs></defs>
+                            <g id="fills-da312d07-c748-80c2-8006-7ae5282b0ab7">
+                                <path
+                                    d="M2041.000,208.296C2035.158,208.296,2030.409,213.046,2030.401,218.888C2030.401,220.888,2030.963,222.841,2032.024,224.521L2032.273,224.922L2031.204,228.828L2035.214,227.775L2035.600,228.008C2037.223,228.972,2039.087,229.487,2040.992,229.487L2041.000,229.487C2046.834,229.487,2051.712,224.738,2051.712,218.896C2051.712,216.067,2050.490,213.407,2048.489,211.406C2046.480,209.397,2043.829,208.296,2041.000,208.296ZZM2047.228,223.436C2046.962,224.183,2045.693,224.858,2045.082,224.946C2044.070,225.099,2043.282,225.019,2041.265,224.151C2038.075,222.769,2035.986,219.554,2035.825,219.346C2035.664,219.137,2034.523,217.618,2034.523,216.051C2034.523,214.484,2035.343,213.713,2035.640,213.391C2035.929,213.070,2036.275,212.989,2036.492,212.989C2036.701,212.989,2036.918,212.989,2037.103,212.997C2037.296,213.005,2037.561,212.925,2037.818,213.544C2038.083,214.179,2038.718,215.746,2038.798,215.906C2038.879,216.067,2038.935,216.252,2038.822,216.461C2038.212,217.682,2037.561,217.634,2037.890,218.196C2039.120,220.310,2040.349,221.041,2042.221,221.981C2042.543,222.142,2042.728,222.118,2042.912,221.901C2043.097,221.692,2043.708,220.969,2043.917,220.655C2044.126,220.334,2044.343,220.390,2044.632,220.495C2044.921,220.599,2046.488,221.371,2046.810,221.531C2047.131,221.692,2047.340,221.772,2047.421,221.901C2047.493,222.054,2047.493,222.696,2047.228,223.436ZZM2055.143,201.000L2026.857,201.000C2024.728,201.000,2023.000,202.728,2023.000,204.857L2023.000,233.143C2023.000,235.272,2024.728,237.000,2026.857,237.000L2055.143,237.000C2057.272,237.000,2059.000,235.272,2059.000,233.143L2059.000,204.857C2059.000,202.728,2057.272,201.000,2055.143,201.000ZZM2040.992,231.632C2038.854,231.632,2036.757,231.094,2034.901,230.081L2028.143,231.857L2029.951,225.252C2028.834,223.323,2028.247,221.129,2028.247,218.879C2028.255,211.856,2033.969,206.143,2040.992,206.143C2044.399,206.143,2047.597,207.469,2050.008,209.879C2052.411,212.290,2053.857,215.488,2053.857,218.896C2053.857,225.919,2048.015,231.632,2040.992,231.632ZZ"
+                                    style="fill:#23d544;fill-opacity:1"></path>
+                            </g>
+                        </g>
+                    </svg>
+                </a>
+                </div>
+            </div>
+
+            <div id="caro-navi" class="mb-28 flex gap-2 w-full justify-center items-center py-4 *:transition-all *:duration-300 *:ease-in-out">
+                <button onclick="changeSlide(0)" class="cursor-pointer active-slide  rounded-full"></button>
+            </div>
+
+            
+            <!-- frame: Board -->
+        </div>
+    </section>
+
+        <div id="query-dailog" class="absolute block top-0 left-0 w-full h-full backdrop-brightness-50 z-50">
+        </div>
+    <script src="/components/query.js"></script>
+    <script>loadQueryDailog(1)</script>
+
+
+        <section class="bg-neutral-100 relative pb-16 min-h-96">
+        <!-- <div class="bg-[url('/assets/images/bg-travel.png')] bg-cover bg-center w-full h-full absolute top-0 left-0 z-10 opacity-60">
+            </div> -->
+            <div id="welcome" class="w-4/5 md:w-2/3 mx-auto p-4 space-y-4 font-poppins z-20 absolute -translate-x-1/2 left-1/2 bottom-full bg-white text-black rounded-t-xl backdrop-filter backdrop-blur-sm">
+                <h1 class=" text-xl md:text-2xl lg:text-3xl font-bold text-center text-neutral-800">Welcome To FixMyCity</h1>
+            </div>
+            <div class="relative w-4/5 md:w-2/3 mx-auto p-4 space-y-4 font-poppins bg-white bg-center bg-cover rounded-b-xl shadow-xl overflow-hidden text-neutral-800">
+                <div class="relative z-20">
+                    <div class="flex gap-8 flex-col md:flex-row items-start pb-8 pt-2">
+                        <div class="w-full min-h-80 md:w-1/2 relative">
+                            <img src="/assets/images/office.jpg" alt="" class="object-cover object-center absolute w-full h-full rounded-t-full md:rounded-tr-none md:rounded-b-full md:rounded-l-full">
+                        </div>
+                        <div class=" md:w-1/2">
+                            <p class="text-xs sm:text-sm md:text-base flex justify-center items-center">
+                                We, at Awara Trippy, are a Noida, India, based tour and Travel Company, specializing in Corporate, school, colleges, individuals, couple tours and Holiday packages services in India.  We at Awara Trippy are a young, energetic and enthusiastic team of professionals, headed by a group of experienced individuals with a combined field experience of several years. We are known for our impeccable tour and travel services in India. Our well researched and carefully designed India tour itineraries have drawn us a veritable list of clients.
+                            </p>
+                            <a href="/pages/about.html" class="w-40 text-xs md:text-sm font-bold text-white hover:bg-black p-2 bg-sky-500 flex items-center justify-center gap-1 ml-auto mt-4"><span>KNOW MORE</span> <div class="right-arrow"></div></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="absolute inset-0 backdrop-filter backdrop-blur-sm backdrop-brightness-50 z-10"></div> -->
+            </div>
+    </section>
+    <section>
+        <div class="flex justify-around w-full text-neutral-800 font-bold font-poppins text-sm sm:text-lg md:text-xl lg:text-2xl text-center py-16">
+                <div class="flex flex-col gap-4 items-center">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="min-w-fit h-8 sm:h-12 md:h-20"
+                         viewBox="1663.5 788 120 96"
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            fill="none" version="1.1">
+                            <g id="shape-e1fe37f4-2304-80bf-8006-7edb6bf8f61d" style="fill:#000000" rx="0" ry="0">
+                                <defs></defs>
+                                <g id="shape-e1fe37f4-2304-80bf-8006-7edb6bf8f61e" style="display:none">
+                                    <defs></defs>
+                                    <g id="fills-e1fe37f4-2304-80bf-8006-7edb6bf8f61e">
+                                        <rect rx="0" ry="0" x="1663.5" y="788"
+                                            transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)"
+                                            width="120" height="96" fill="none" style="fill:none"></rect>
+                                    </g>
+                                </g>
+                                <g id="shape-e1fe37f4-2304-80bf-8006-7edb6bf8f61f">
+                                    <defs></defs>
+                                    <g id="fills-e1fe37f4-2304-80bf-8006-7edb6bf8f61f">
+                                        <path
+                                            d="M1677.000,804.500C1677.000,798.701,1681.701,794.000,1687.500,794.000C1693.299,794.000,1698.000,798.701,1698.000,804.500C1698.000,810.299,1693.299,815.000,1687.500,815.000C1681.701,815.000,1677.000,810.299,1677.000,804.500ZZM1675.500,834.069C1673.625,836.169,1672.500,838.962,1672.500,842.000C1672.500,845.038,1673.625,847.831,1675.500,849.931L1675.500,834.069ZZM1702.575,824.825C1697.006,829.756,1693.500,836.975,1693.500,845.000C1693.500,851.431,1695.750,857.337,1699.500,861.969L1699.500,866.000C1699.500,869.319,1696.819,872.000,1693.500,872.000L1681.500,872.000C1678.181,872.000,1675.500,869.319,1675.500,866.000L1675.500,860.975C1668.413,857.600,1663.500,850.381,1663.500,842.000C1663.500,830.394,1672.894,821.000,1684.500,821.000L1690.500,821.000C1695.000,821.000,1699.163,822.406,1702.575,824.825ZZM1747.500,866.000L1747.500,861.969C1751.250,857.337,1753.500,851.431,1753.500,845.000C1753.500,836.975,1749.994,829.756,1744.425,824.806C1747.838,822.406,1752.000,821.000,1756.500,821.000L1762.500,821.000C1774.106,821.000,1783.500,830.394,1783.500,842.000C1783.500,850.381,1778.588,857.600,1771.500,860.975L1771.500,866.000C1771.500,869.319,1768.819,872.000,1765.500,872.000L1753.500,872.000C1750.181,872.000,1747.500,869.319,1747.500,866.000ZZM1749.000,804.500C1749.000,798.701,1753.701,794.000,1759.500,794.000C1765.299,794.000,1770.000,798.701,1770.000,804.500C1770.000,810.299,1765.299,815.000,1759.500,815.000C1753.701,815.000,1749.000,810.299,1749.000,804.500ZZM1771.500,834.069L1771.500,849.950C1773.375,847.831,1774.500,845.056,1774.500,842.019C1774.500,838.981,1773.375,836.188,1771.500,834.069ZZM1723.500,794.000C1730.127,794.000,1735.500,799.373,1735.500,806.000C1735.500,812.627,1730.127,818.000,1723.500,818.000C1716.873,818.000,1711.500,812.627,1711.500,806.000C1711.500,799.373,1716.873,794.000,1723.500,794.000ZZM1708.500,845.000C1708.500,848.038,1709.625,850.813,1711.500,852.931L1711.500,837.069C1709.625,839.188,1708.500,841.962,1708.500,845.000ZZM1735.500,837.069L1735.500,852.950C1737.375,850.831,1738.500,848.056,1738.500,845.019C1738.500,841.981,1737.375,839.188,1735.500,837.069ZZM1747.500,845.000C1747.500,853.381,1742.588,860.600,1735.500,863.975L1735.500,872.000C1735.500,875.319,1732.819,878.000,1729.500,878.000L1717.500,878.000C1714.181,878.000,1711.500,875.319,1711.500,872.000L1711.500,863.975C1704.413,860.600,1699.500,853.381,1699.500,845.000C1699.500,833.394,1708.894,824.000,1720.500,824.000L1726.500,824.000C1738.106,824.000,1747.500,833.394,1747.500,845.000ZZ"
+                                            style="fill:#333;fill-opacity:1"></path>
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                    <p>574+ <br> Customers</p>
+                </div>
+                <div class="flex flex-col gap-4 items-center">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="min-w-fit h-8 sm:h-12 md:h-20" viewBox="1101 788 96 96"
+                            xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" version="1.1">
+                            <g id="shape-e1fe37f4-2304-80bf-8006-7edb6bf8f618" style="fill:#000000" rx="0" ry="0">
+                                <defs></defs>
+                                <g id="shape-e1fe37f4-2304-80bf-8006-7edb6bf8f619" style="display:none">
+                                    <defs></defs>
+                                    <g id="fills-e1fe37f4-2304-80bf-8006-7edb6bf8f619">
+                                        <rect rx="0" ry="0" x="1101" y="788.0000000000001"
+                                            transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)"
+                                            width="96" height="96" fill="none" style="fill:none"></rect>
+                                    </g>
+                                </g>
+                                <g id="shape-e1fe37f4-2304-80bf-8006-7edb6bf8f61a">
+                                    <defs></defs>
+                                    <g id="fills-e1fe37f4-2304-80bf-8006-7edb6bf8f61a">
+                                        <path
+                                            d="M1142.363,810.725L1151.831,806.000L1185.000,806.000L1185.000,824.000L1163.475,824.000C1159.369,821.169,1154.381,819.500,1149.000,819.500C1143.619,819.500,1138.650,821.169,1134.525,824.000L1113.000,824.000L1113.000,812.000L1137.000,812.000C1138.856,812.000,1140.694,811.569,1142.363,810.725ZZM1101.000,812.000L1101.000,866.000C1101.000,872.619,1106.381,878.000,1113.000,878.000L1185.000,878.000C1191.619,878.000,1197.000,872.619,1197.000,866.000L1197.000,806.000C1197.000,799.381,1191.619,794.000,1185.000,794.000L1151.831,794.000C1149.975,794.000,1148.138,794.431,1146.469,795.275L1137.000,800.000L1131.000,800.000L1131.000,797.000C1131.000,795.350,1129.650,794.000,1128.000,794.000L1116.000,794.000C1114.350,794.000,1113.000,795.350,1113.000,797.000L1113.000,800.000C1106.381,800.000,1101.000,805.381,1101.000,812.000ZZM1132.500,845.000C1132.500,835.887,1139.887,828.500,1149.000,828.500C1158.113,828.500,1165.500,835.887,1165.500,845.000C1165.500,854.113,1158.113,861.500,1149.000,861.500C1139.887,861.500,1132.500,854.113,1132.500,845.000ZZ"
+                                            style="fill:#333;fill-opacity:1"></path>
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                    <p>25+ <br> Activites</p>
+                </div>
+                <div class="flex flex-col gap-4 items-center">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="min-w-fit h-8 sm:h-12 md:h-20" viewBox="520.657 788 107.687 96"
+                            xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" version="1.1">
+                            <g id="shape-e1fe37f4-2304-80bf-8006-7edb6bf8f613" style="fill:#000000" rx="0" ry="0">
+                                <defs></defs>
+                                <g id="shape-e1fe37f4-2304-80bf-8006-7edb6bf8f614" style="display:none">
+                                    <defs></defs>
+                                    <g id="fills-e1fe37f4-2304-80bf-8006-7edb6bf8f614">
+                                        <rect rx="0" ry="0" x="520.6565217391303" y="788"
+                                            transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)"
+                                            width="107.68695652173903" height="96" fill="none" style="fill:none"></rect>
+                                    </g>
+                                </g>
+                                <g id="shape-e1fe37f4-2304-80bf-8006-7edb6bf8f615">
+                                    <defs></defs>
+                                    <g id="fills-e1fe37f4-2304-80bf-8006-7edb6bf8f615">
+                                        <path
+                                            d="M596.935,810.500C596.935,820.738,583.268,838.981,577.267,846.500C575.827,848.300,573.154,848.300,571.733,846.500C565.732,838.981,552.065,820.738,552.065,810.500C552.065,798.069,562.105,788.000,574.500,788.000C586.895,788.000,596.935,798.069,596.935,810.500ZZM598.430,825.575C599.085,824.281,599.683,822.988,600.225,821.712C600.319,821.488,600.412,821.244,600.506,821.019L622.193,812.319C625.147,811.137,628.343,813.313,628.343,816.500L628.343,867.275C628.343,869.113,627.222,870.762,625.520,871.456L598.430,882.313L598.430,825.575ZZM546.382,813.931C546.830,816.575,547.728,819.238,548.775,821.712C549.317,822.988,549.915,824.281,550.570,825.575L550.570,872.712L526.807,882.256C523.853,883.438,520.657,881.262,520.657,878.075L520.657,827.300C520.657,825.462,521.778,823.813,523.480,823.119L546.382,813.931ZZM581.941,850.250C584.540,846.988,588.615,841.681,592.448,835.813L592.448,882.556L556.552,872.262L556.552,835.813C560.385,841.681,564.460,846.988,567.059,850.250C570.892,855.050,578.108,855.050,581.941,850.250ZZM574.500,816.500C578.630,816.500,581.978,813.142,581.978,809.000C581.978,804.858,578.630,801.500,574.500,801.500C570.370,801.500,567.022,804.858,567.022,809.000C567.022,813.142,570.370,816.500,574.500,816.500ZZ"
+                                            style="fill:#333;fill-opacity:1"></path>
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                    <p>70+ <br> Locations</p>
+                </div>
+            </div>
+    </section>
+
+    <!-- group: Featured Post -->
+    <section class="p-4 my-8 md:p-20 font-poppins">
+        <h2 class="text-xl sm:text-2xl md:text-4xl text-center mb-4 md:mb-16">Popular Destinations</h2>
+        <div class="flex flex-col md:flex-row gap-8 justify-center items-center md:items-start">
+            <div class="w-full md:w-3/5 mr-4 pr-4">
+                <div class="min-h-fit max-h-72 aspect-video bg-sky-500 relative mx-auto">
+                    <img src="/assets/images/destinations/goa.jpg" class="absolute top-8 left-8 w-full h-full">
+                </div>
+            </div>
+            <div class="flex flex-col gap-2 min-w-80 w-full sm:w-4/5 md:w-2/5 p-4">
+                <span class="font-bold text-lg sm:text-xl md:text-2xl  lg:text-3xl text-neutral-800">Finest Beaches in Goa</span>
+                <p class="text-sm md:text-base text-neutral-700">India’s ‘sunshine state’ has long provided a haven for those in search of
+                    the sun,
+                    sand and sea. Boasting 105km of stunning coastline and an endless list of idyllic beach settings,
+                    there’s no surprise so many people flock to Goa for their beach holidays. The laid-back and
+                    picturesque state is all about relaxation, and in fact, the only stress you’re likely to encounter
+                    is in choosing which beach to visit during your holiday in Goa.</p>
+                <a href="/pages/post/1.html" class="p-2 text-sm md:text-base font-bold text-center bg-sky-500 text-white w-36 mt-8">READ MORE</a>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="my-4 lg:w-4/5 mx-auto">
+        <!-- <div class="relative w-4/5 md:w-2/3 lg:w-1/2 mx-auto ">
+                    <input type="text" id="searchInput" class="w-full bg-white/90 border p-1 sm:p-2 md:p-4 font-poppins text-xs sm:text-sm md:text-base mb-16 md:mb-24"
+                        placeholder="Search Destinations and Activities">
+                    <button onclick="search()" class="absolute right-1 sm:right-2 md:right-4 my-auto w-4 h-4 md:w-6 md:h-6 top-1 sm:top-2 md:top-4 z-20">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="1621.5 580 50 50.007"
+                            xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" version="1.1">
+                            <g id="shape-e1fe37f4-2304-80bf-8006-7edb6bf8f60b" style="fill:#000000" rx="0" ry="0">
+                                <defs></defs>
+                                <g id="shape-e1fe37f4-2304-80bf-8006-7edb6bf8f60c" style="display:none">
+                                    <defs></defs>
+                                    <g id="fills-e1fe37f4-2304-80bf-8006-7edb6bf8f60c">
+                                        <rect rx="0" ry="0" x="1621.4999999999995" y="580"
+                                            transform="matrix(1.000000, 0.000000, 0.000000, 1.000000, 0.000000, 0.000000)"
+                                            width="50" height="50" fill="none" style="fill:none"></rect>
+                                    </g>
+                                </g>
+                                <g id="shape-e1fe37f4-2304-80bf-8006-7edb6bf8f60d">
+                                    <defs></defs>
+                                    <g id="fills-e1fe37f4-2304-80bf-8006-7edb6bf8f60d">
+                                        <path
+                                            d="M1662.125,600.313C1662.125,604.795,1660.670,608.936,1658.219,612.295L1670.582,624.668C1671.803,625.889,1671.803,627.871,1670.582,629.092C1669.361,630.312,1667.379,630.312,1666.158,629.092L1653.795,616.719C1650.436,619.180,1646.295,620.625,1641.812,620.625C1630.592,620.625,1621.500,611.533,1621.500,600.313C1621.500,589.092,1630.592,580.000,1641.812,580.000C1653.033,580.000,1662.125,589.092,1662.125,600.313ZZM1641.812,614.375C1649.579,614.375,1655.875,608.079,1655.875,600.313C1655.875,592.546,1649.579,586.250,1641.812,586.250C1634.046,586.250,1627.750,592.546,1627.750,600.313C1627.750,608.079,1634.046,614.375,1641.812,614.375ZZ"
+                                            style="fill:#666666;fill-opacity:1"></path>
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </button>
+                </div> -->
+        <div id="destinations" class="popular-destinations container font-poppins px-8">
+            <h2 class="text-3xl font-bold">Destinations </h2>
+            <div id="search-heading" class="hidden">
+                <p class="text-gray-500 italic">Search Results</p>
+                <hr class="border-t border-gray-300 w-full mb-4">
+            </div>
+            <div id="searched-destinations" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8  mt-8 mb-4">
+
+            </div>
+            <hr class="border-t border-gray-300 w-full mt-4">
+            <div id="destination-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8  mt-8 mb-4">
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Destiantion Grid -->
+    <section class="py-16">
+        <div class="font-poppins mx-auto p-4 sm:w-4/5">
+            <div class="flex items-end justify-between mb-8">
+                <h2 class="text-xl sm:text-2xl md:text-4xl">Explore Destinations</h2>
+                <button class="text-neutral-700 text-sm md:text-base">See More >>></button>
+            </div>
+            <div class="grid grid-rows-4 rid-cols-2 md:grid-cols-7 md:grid-rows-2 gap-2 md:gap-4 w-full h-[800px] md:h-auto ">
+                <div class="row-span-1 col-span-2 md:row-span-2 h-full w-full relative rounded-lg overflow-hidden group">
+                    <img src="/assets/images/destinations/northeast.jpg" alt=""
+                        class="object-cover object-center w-full h-full group-hover:scale-105 group-hover:transition-all group-hover:duration-1000">
+                    <div class="absolute top-0 left-0 w-full h-full backdrop-brightness-75 text-center flex items-end">
+                        <div class="w-full h-fit mb-4 flex flex-col justify-center items-center">
+                            <h4 class="text-lg font-semibold text-white mb-2">Meghalaya</h4>
+                            <a class="text-sm text-white flex gap-1 items-center mx-auto">
+                                <span>Explore</span>
+                                <div class="right-arrow"></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-1 row-span-2 md:col-span-3 md:row-span-1 md:h-60 w-full relative rounded-lg overflow-hidden group">
+                    <img src="/assets/images/destinations/darjeeling.jpg" alt=""
+                        class="object-cover object-center w-full h-full group-hover:scale-105 group-hover:transition-all group-hover:duration-1000">
+                    <div class="absolute top-0 left-0 w-full h-full backdrop-brightness-75 text-center flex items-end">
+                        <div class="w-full h-fit mb-4 flex flex-col justify-center items-center">
+                            <h4 class="text-lg font-semibold text-white mb-2">Darjeeling</h4>
+                            <a class="text-sm text-white flex gap-1 items-center mx-auto">
+                                <span>Explore</span>
+                                <div class="right-arrow"></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-1 row-span-2 md:col-span-2 md:row-span-1 md:h-60 w-full relative rounded-lg overflow-hidden group">
+                    <img src="/assets/images/destinations/nanitaal.jpg" alt=""
+                        class="object-cover object-center w-full h-full group-hover:scale-105 group-hover:transition-all group-hover:duration-1000">
+                    <div class="absolute top-0 left-0 w-full h-full backdrop-brightness-75 text-center flex items-end">
+                        <div class="w-full h-fit mb-4 flex flex-col justify-center items-center">
+                            <h4 class="text-lg font-semibold text-white mb-2">Nanitaal</h4>
+                            <a class="text-sm text-white flex gap-1 items-center mx-auto">
+                                <span>Explore</span>
+                                <div class="right-arrow"></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-2 row-span-1 md:h-60 w-full relative rounded-lg overflow-hidden group">
+                    <img src="/assets/images/destinations/pulak-bhagawati.jpg" alt=""
+                        class="object-cover object-center w-full h-full group-hover:scale-105 group-hover:transition-all group-hover:duration-1000">
+                    <div class="absolute top-0 left-0 w-full h-full backdrop-brightness-75 text-center flex items-end">
+                        <div class="w-full h-fit mb-4 flex flex-col justify-center items-center">
+                            <h4 class="text-lg font-semibold text-white mb-2">Uttrakhand</h4>
+                            <a class="text-sm text-white flex gap-1 items-center mx-auto">
+                                <span>Explore</span>
+                                <div class="right-arrow"></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-2 row-span-1 md:col-span-3 md:row-span-1 md:h-60 w-full relative rounded-lg overflow-hidden group">
+                    <img src="/assets/images/destinations/rishikesh.jpg" alt=""
+                        class="object-cover object-center w-full h-full group-hover:scale-105 group-hover:transition-all group-hover:duration-1000">
+                    <div class="absolute top-0 left-0 w-full h-full backdrop-brightness-75 text-center flex items-end">
+                        <div class="w-full h-fit mb-4 flex flex-col justify-center items-center">
+                            <h4 class="text-lg font-semibold text-white mb-2">Rishikesh</h4>
+                            <a class="text-sm text-white flex gap-1 items-center mx-auto">
+                                <span>Explore</span>
+                                <div class="right-arrow"></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Activities Grid -->
+    <section class="py-16">
+        <div class="font-poppins mx-auto w-full p-4 sm:w-4/5">
+            <div class="flex items-end justify-between mb-8">
+                <h2 class="text-xl sm:text-2xl md:text-4xl">Explore Activities</h2>
+                <button class="text-neutral-700 text-sm md:text-base">See More >>></button>
+            </div>
+            <div class="grid grid-rows-5 rid-cols-2 md:grid-cols-7 md:grid-rows-2 gap-2 md:gap-4 w-full h-[800px] md:h-auto">
+                <div class="col-span-2 row-span-2 md:row-span-1 md:h-60 w-full relative rounded-lg overflow-hidden group">
+                    <img src="/assets/images/activities/camping.jpg" alt=""
+                        class="object-cover object-center w-full h-full group-hover:scale-105 group-hover:transition-all group-hover:duration-1000">
+                    <div class="absolute top-0 left-0 w-full h-full backdrop-brightness-75 text-center flex items-end">
+                        <div class="w-full h-fit mb-4 flex flex-col justify-center items-center">
+                            <h4 class="text-lg font-semibold text-white mb-2">Camping</h4>
+                            <a class="text-sm text-white flex gap-1 items-center mx-auto">
+                                <span>Explore</span>
+                                <div class="right-arrow"></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-2 row-span-1 md:col-span-3 md:row-span-1 md:h-60 w-full relative rounded-lg overflow-hidden group">
+                    <img src="/assets/images/activities/Jaisalmer-desert.jpg" alt=""
+                        class="object-cover object-center w-full h-full group-hover:scale-105 group-hover:transition-all group-hover:duration-1000">
+                    <div class="absolute top-0 left-0 w-full h-full backdrop-brightness-75 text-center flex items-end">
+                        <div class="w-full h-fit mb-4 flex flex-col justify-center items-center">
+                            <h4 class="text-lg font-semibold text-white mb-2">Camel Safari</h4>
+                            <a class="text-sm text-white flex gap-1 items-center mx-auto">
+                                <span>Explore</span>
+                                <div class="right-arrow"></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-1 row-span-2 md:col-span-2 md:row-span-2 h-full w-full relative rounded-lg overflow-hidden group">
+                    <img src="/assets/images/activities/bunjee_jumping.jpg" alt=""
+                        class="object-cover object-center w-full h-full group-hover:scale-105 group-hover:transition-all group-hover:duration-1000">
+                    <div class="absolute top-0 left-0 w-full h-full backdrop-brightness-75 text-center flex items-end">
+                        <div class="w-full h-fit mb-4 flex flex-col justify-center items-center">
+                            <h4 class="text-lg font-semibold text-white mb-2">Bunjee Jumping</h4>
+                            <a href="/pages/post.html?script=bungee" class="cursor-pointer text-sm text-white flex gap-1 items-center mx-auto">
+                                <span>Explore</span>
+                                <div class="right-arrow"></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3 md:h-60 w-full relative rounded-lg overflow-hidden group">
+                    <img src="/assets/images/activities/Ladakh.jpg" alt=""
+                        class="object-cover object-center w-full h-full group-hover:scale-105 group-hover:transition-all group-hover:duration-1000">
+                    <div class="absolute top-0 left-0 w-full h-full backdrop-brightness-75 text-center flex items-end">
+                        <div class="w-full h-fit mb-4 flex flex-col justify-center items-center">
+                            <h4 class="text-lg font-semibold text-white mb-2">Motor Biking</h4>
+                            <a class="text-sm text-white flex gap-1 items-center mx-auto">
+                                <span>Explore</span>
+                                <div class="right-arrow"></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-2 md:h-60 w-full relative rounded-lg overflow-hidden group">
+                    <img src="/assets/images/activities/paragliding-2.jpg" alt=""
+                        class="object-cover object-center w-full h-full group-hover:scale-105 group-hover:transition-all group-hover:duration-1000">
+                    <div class="absolute top-0 left-0 w-full h-full backdrop-brightness-75 text-center flex items-end">
+                        <div class="w-full h-fit mb-4 flex flex-col justify-center items-center">
+                            <h4 class="text-lg font-semibold text-white mb-2">Paragliding</h4>
+                            <a class="text-sm text-white flex gap-1 items-center mx-auto">
+                                <span>Explore</span>
+                                <div class="right-arrow"></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Characteristics -->
+    <section class="font-poppins pb-16">
+        <h2 class="text-xl sm:text-2xl md:text-4xl text-center mb-4 md:mb-8">What Are We Known For...</h2>
+        <div class="w-4/5 mx-auto p-4 space-y-4 md:space-y-6 text-center grid sm:grid-cols-2 lg:grid-cols-4 gap-4 *:h-[400px]">
+            <div class="cursor-pointer flex bg-neutral-200 shadow-lg gap-8 p-6 min-h-fit rounded-lg hover:scale-105 hover:shadow-xl transition-all duration-300 hover:bg-neutral-100 flex-col items-center">
+                <div class="h-20 p-4 aspect-square rounded-lg bg-sky-500 flex justify-center items-center">
+                    <img src="/assets/svgs/sack-dollar.svg" alt="" class="h-10 min-w-fit">
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-bold text-xl text-sky-500">Best Price Guarantee</h3>
+                    <p class="text-sm">We ensure to our customer for best deal on every tour package with effective price and be the witness of some of most thrilling trips of life.</p>
+                </div>
+            </div>
+            <div class="flex bg-neutral-200 shadow-lg gap-8 p-6 min-h-fit  rounded-lg hover:scale-105 hover:shadow-xl transition-all duration-300 hover:bg-neutral-100 flex-col  items-center">
+                <div class="h-20 p-4 aspect-square rounded-lg bg-sky-500 flex justify-center items-center">
+                    <img src="/assets/svgs/heart.svg" alt="" class="h-10 min-w-fit">
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-bold text-xl text-sky-500">Travelers love us</h3>
+                    <p class="text-sm">Awara trippy is focused on actual necessity as per customer wish and after the tour completion we also conduct a feedback session to ensure quality services are delivered during the trip.</p>
+                </div>
+            </div>
+            <div class="flex bg-neutral-200 shadow-lg gap-8 p-6 min-h-fit rounded-lg hover:scale-105 hover:shadow-xl transition-all duration-300 hover:bg-neutral-100 flex-col items-center">
+                <div class="h-20 p-4 aspect-square rounded-lg bg-sky-500 flex justify-center items-center">
+                    <img src="/assets/svgs/person-hiking.svg" alt="" class="h-10 min-w-fit">
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-bold text-xl text-sky-500">Best Travel Agent</h3>
+                    <p class="text-sm">Awara trippy is committed to their customer to being a best travel agency because we have already explore several destinations on different location and always try to fulfill every requirements of customer on time and to give impressionable services too.</p>
+                </div>
+            </div>
+            <div class="flex bg-neutral-200 shadow-lg gap-8 p-6 min-h-fit rounded-lg hover:scale-105 hover:shadow-xl transition-all duration-300 hover:bg-neutral-100 flex-col items-center">
+                <div class="h-20 p-4 aspect-square rounded-lg bg-sky-500 flex justify-center items-center">
+                    <img src="/assets/svgs/handshake-angle.svg" alt="" class="h-10 min-w-fit">
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-bold text-xl text-sky-500">Our dedicated support </h3>
+                    <p class="text-sm">We are equipped with best service support for all of our travelers day and night. Awara trippy is set to be working for 24 hours a day and seven days in week.   </p>
+                </div>
+            </div>
+            <!-- <div class="flex justify-center items-center mt-8">
+                <a href="/pages/whyUs.html" class="bg-sky-500 text-white font-bold text-sm md:text-base p-2 hover:bg-neutral-800 hover:scale-105 text-center">Why Choose US?</a>
+            </div> -->
+        </div>
+    </section>
+    <!-- Testimonials -->
+    <section class="px-2 md:px-8 lg:px-24 py-16 overflow-hidden font-poppins bg-neutral-100 transition-all duration-1000 ease-in-out">
+        <h1 class="text-2xl md:text-4xl text-center font-bold text-neutral-800 mb-8">Testimonials</h1>
+        <div class="w-96 mx-auto">
+                <div class="relative">
+                <div id="testimonials" class="flex gap-0  w-[500%] flex-nowrap duration-300 animate-five-slides *:hover:scale-110 " >
+                    <div class="w-1/5 select-none h-fit transition-all duration-800 ease-in-out px-2">
+                        <div class="bg-neutral-50 text-center rounded-2xl w-full h-fit shadow-lg p-4 mx-auto group hover:h-fit hover:shadow-neutral-600 hover:shdaow-xl">
+                                <div class="flex gap-2">
+                                    <img src="./assets/profiles/1.svg" alt="" class="w-16 h-16 rounded-full">
+                                    <div>
+                                        <h1 class="font-bold text-brand text-lg md:text-xl">Nirmal Tyagi</h1>
+                                        <p class="italic text-xs text-neutral-400 pl-2">25 Sep 2023</p>
+                                        <p class="mt-2 ml-2">⭐⭐⭐⭐⭐</p>
+                                    </div>
+                                </div>
+                            <div class="py-4 text-justify">
+                                <p class="text-neutral-600 text-xs md:text-sm">
+                                    We just went on our honeymoon trip to Kullu - Manali, which i had booked through my childhood friend my brother Ravi Dahiya. It was a great experience from his travel agency Awara Trippy. The best part of my trip was, the beautiful mountain view from my room's balcony, that was just AMAZING and rest things like food, cab, on call services everything was as expected, I must  recommend all of you to go with them and got best travel experience, again thank you Ravi and team Awara trippy, ❤️
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                   <div class="w-1/5 select-none h-fit transition-all duration-800 ease-in-out px-2">
+                        <div class="bg-neutral-50 text-center rounded-2xl w-full h-fit shadow-lg p-4 mx-auto group hover:h-fit hover:shadow-neutral-600 hover:shdaow-xl">
+                                <div class="flex gap-2">
+                                    <img src="./assets/profiles/6.svg" alt="" class="w-16 h-16 rounded-full">
+                                    <div>
+                                        <h1 class="font-bold text-brand text-lg md:text-xl">Vaibhav Pandit</h1>
+                                        <p class="italic text-xs text-neutral-400 pl-2">25 Sept 2023</p>
+                                        <p class="mt-2 ml-2">⭐⭐⭐⭐⭐</p>
+                                    </div>
+                                </div>
+                                <div class="py-4 text-justify">
+                                    <p class="text-neutral-600 text-xs md:text-sm">
+                                        We had a 6-7days tour of Shimla, Kasol, and Manali with Awara Trippy. I had a reference of them from my friend and Ravi Bhai made the trip completely worthy by helping me with every small thing..our package was customized as per our needs and most importantly Ravi Bhai was there to help all the time before, throughout the trip also. The overall trip went very nice. Looking forward for more trips with Awara Trippy and thanks alot Ravi Bhai for all the help and support. 
+                                    </p>
+                                </div>
+                            </div>
+                    </div>
+                    <div class="w-1/5 select-none h-fit transition-all duration-800 ease-in-out px-2">
+                        <div class="bg-neutral-50 text-center rounded-2xl w-full h-fit shadow-lg p-4 mx-auto group hover:h-fit hover:shadow-neutral-600 hover:shdaow-xl">
+                                <div class="flex gap-2">
+                                    <img src="./assets/profiles/8.svg" alt="" class="w-16 h-16 rounded-full">
+                                    <div>
+                                        <h1 class="font-bold text-brand text-lg md:text-xl">Amit Choudhary</h1>
+                                        <p class="italic text-xs text-neutral-400 pl-2">25 Sept 2023</p>
+                                        <p class="mt-2 ml-2">⭐⭐⭐⭐⭐</p>
+                                    </div>
+                                </div>
+                                <div class="py-4 text-justify">
+                                    <p class="text-neutral-600 text-xs md:text-sm">
+                                        It was an awesome experience with awara Trippy for my trip to shimla , manali and kasol. I've been to many places throughout India, but trust me no trip has been such a cakewalk and smooth for me like this one has. I'd like to thank Mr. Ravi Dahiya for his guidance and support throughout the trip along with the beautiful support of Sh. Sunil ji(cab driver) who made this journey worth memorable !!! Looking forward for another trip soon with Awara Trippy 😁😁
+                                    </p>
+                                </div>
+                            </div>
+                    </div>
+                    <div class="w-1/5 select-none h-fit transition-all duration-800 ease-in-out px-2">
+                        <div class="bg-neutral-50 text-center rounded-2xl w-full h-fit shadow-lg p-4 mx-auto group hover:h-fit hover:shadow-neutral-600 hover:shdaow-xl">
+                                <div class="flex gap-2">
+                                    <img src="./assets/profiles/2.svg" alt="" class="w-16 h-16 rounded-full">
+                                    <div>
+                                        <h1 class="font-bold text-brand text-lg md:text-xl">Ketul Juthani</h1>
+                                        <p class="italic text-xs text-neutral-400 pl-2">25 Sept 2023</p>
+                                        <p class="mt-2 ml-2">⭐⭐⭐⭐⭐</p>
+                                    </div>
+                                </div>
+                                <div class="py-4 text-justify">
+                                    <p class="text-neutral-600 text-xs md:text-sm">
+                                        Ravi is a master planner and very accommodating. My group made plans and requested changes too which he immediately reverted with positive response. Even during the trip he had constant check on everything. I'd recommend anyone Awara Trippy blindly. Best tours and travel spot.
+                                    </p>
+                                </div>
+                            </div>
+                    </div>
+                    <div class="w-1/5 select-none h-fit transition-all duration-800 ease-in-out px-2">
+                        <div class="bg-neutral-50 text-center rounded-2xl w-full h-fit shadow-lg p-4 mx-auto group hover:h-fit hover:shadow-neutral-600 hover:shdaow-xl">
+                                <div class="flex gap-2">
+                                    <img src="./assets/profiles/1.svg" alt="" class="w-16 h-16 rounded-full">
+                                    <div>
+                                        <h1 class="font-bold text-brand text-lg md:text-xl">Deepak Chodry</h1>
+                                        <p class="italic text-xs text-neutral-400 pl-2">25 Sept 2023</p>
+                                        <p class="mt-2 ml-2">⭐⭐⭐⭐⭐</p>
+                                    </div>
+                                </div>
+                                <div class="py-4 text-justify">
+                                    <p class="text-neutral-600 text-xs md:text-sm">
+                                        A highly experienced & thorough professional approach in managing my latest office tour. Excellent coordination among the team members to execute our travel plan. Strongly recommended to everyone for best services in cheaper rates. Had a very Nice Trip to Parvati Valley👌🏻🙏🏻
+                                    </p>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+   
+
+    <section class="py-16 px-4 lg:px-24 font-poppins">
+        <div class="flex w-full justify-between">
+            <h1 class="text-3xl lg:text-5xl text-brand-grey">Our Travel Partners</h1>
+        </div>
+        <div id="brand-container-1" class="flex overflow-hidden relative gap-12">
+            <div class="flex justify-start items-center gap-12 mt-16 mb-8">
+ 
+            </div>
+            <div class="w-16 lg:w-40 h-full  bg-gradient-to-r from-white to-transparent absolute left-0 top-0 z-20"></div>
+            <div class="w-16 lg:w-40 h-full  bg-gradient-to-l from-white to-transparent absolute right-0 top-0 z-20"></div>
+        </div>
+        <h3 class="text-2xl text-neutral-800">Read Blogs</h3>
+         <div class="w-full overflow-hidden">
+                <div id="yt-section" class="">
+                </div>
+            </div>
+        </div>
+        <div id="yt-indicators" class="w-fit flex gap-2 mx-auto my-4 items-center">
+        </div>
+         <script src="/api/youtube.js"></script>
+
+        <div class="text-center w-full">
+            <p class="text-lg font-bold text-brand-light-grey opacity-70 tracking-widest py-2">More than 300+ clients trust
+                us across globe</p>
+        </div>
+        <div id="brand-container-2" class="flex overflow-hidden relative bg-neutral-300 gap-12">
+            <div class="flex justify-start items-center gap-12 my-4">
+            </div>
+            <div class="w-16 lg:w-40 h-full  bg-gradient-to-r from-white to-transparent absolute left-0 top-0 z-20"></div>
+            <div class="w-16 lg:w-40 h-full  bg-gradient-to-l from-white to-transparent absolute right-0 top-0 z-20"></div>
+        </div>
+    </section>
+            
+    <!-- Footer -->
+    <footer id="footer">
+       
+    </footer>
+    <script src="/components/footer.js"></script>
+    <script>
+        const brands_1 = [
+            '/assets/partners/images-removebg-preview.png',
+            '/assets/partners/jdlogosvg.svg',
+            '/assets/partners/PikPng.com_hotel-mario-png_1618432.png',
+            '/assets/partners/tclogo_200.svg',
+            '/assets/partners/tripoto.svg'
+        ];
+        const brands_2 = [
+            '/assets/corporates/airtel-logo-red-text-horizontal.jpg',
+            '/assets/corporates/amitylogo.png',
+            '/assets/corporates/cu-logo-white.webp',
+            '/assets/corporates/Logo-Drooms.svg',
+            '/assets/corporates/logo-du.png',
+            '/assets/corporates/Logo_02_n.png',
+            '/assets/corporates/Su-Logo-sh.png'
+        ];
+        const rightArrowArray = document.getElementsByClassName('right-arrow');
+        for(i=0; i<rightArrowArray.length; i++){
+            rightArrowArray[i].innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="h-3" viewBox="772.171 3258.164 49.265 34.058" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" version="1.1"><g ><g class="fills" id="fills-e1fe37f4-2304-80bf-8006-7ec4543bd45f"><path d="M820.534,3277.597C821.737,3276.267,821.737,3274.108,820.534,3272.778L808.218,3259.161C807.015,3257.831,805.061,3257.831,803.859,3259.161C802.656,3260.491,802.656,3262.650,803.859,3263.980L810.921,3271.789L775.251,3271.789C773.547,3271.789,772.171,3273.310,772.171,3275.193C772.171,3277.076,773.547,3278.597,775.251,3278.597L810.921,3278.597L803.859,3286.406C802.656,3287.736,802.656,3289.895,803.859,3291.225C805.061,3292.555,807.015,3292.555,808.218,3291.225L820.534,3277.597ZZ" style="fill: rgb(255, 255, 255); fill-opacity: 1;"/></g></g></svg>';
+        }
+
+        const testi_section = document.getElementById('testimonials');
+        testi_section.addEventListener('mouseover', ()=>{
+            testi_section.style.animationPlayState = 'paused';
+        });
+        testi_section.addEventListener('mouseout', ()=>{
+            testi_section.style.animationPlayState = 'running';
+        });
+
+        function fillBrands(){
+                for(i=0; i<2; i++){
+                    let brandContainer = document.getElementById(`brand-container-${i+1}`)
+                    let child = brandContainer.firstElementChild;
+                    for(j=0; j<(i==0?brands_1.length:brands_2.length); j++){
+                        let brandDiv = document.createElement('div');
+                        brandDiv.className = " min-w-40 h-24 bg-contain bg-no-repeat bg-center";
+                        brandDiv.style.backgroundImage = `url('${i==0?brands_1[j]:brands_2[j]}')`;
+                        child.appendChild(brandDiv);
+                    }
+                    child.className += " animate-slide-slow";
+                    let clone = child.cloneNode(true);
+                    brandContainer.appendChild(clone);
+                    brandContainer.appendChild(clone);
+                }
+
+            }
+            fillBrands();
+    </script>
+    <script src="/js/carousel.js"></script>
+    <script src="/components/destination.js"></script>
+</body>
+
+</html>

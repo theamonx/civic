@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixMyCity | Login & Signup</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .font-heading { font-family: 'Raleway', sans-serif; }
+
+    @keyframes fade-in { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+    .animate-fade-in { animation: fade-in 1s ease-in-out; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white flex items-center justify-center min-h-screen">
+
+  <div class="bg-gray-900 shadow-2xl rounded-2xl p-8 w-full max-w-md animate-fade-in">
+    <!-- Logo -->
+    <h1 class="text-4xl font-heading font-extrabold text-center text-yellow-400 mb-6 animate-pulse">🏙️ FixMyCity</h1>
+    <p class="text-gray-400 text-center mb-6">Login to continue</p>
+
+    <!-- Role Toggle -->
+    <div class="flex justify-center mb-6">
+      <button id="userBtn" class="px-4 py-2 bg-yellow-400 text-black rounded-l-lg font-semibold">User</button>
+      <button id="adminBtn" class="px-4 py-2 bg-red-500 text-white rounded-r-lg font-semibold">Admin</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="space-y-3">
+      <input type="text" id="username" placeholder="Username / Email" required class="w-full px-4 py-2 rounded-lg text-black focus:ring-2 focus:ring-yellow-400" />
+      <input type="password" placeholder="Password" required class="w-full px-4 py-2 rounded-lg text-black focus:ring-2 focus:ring-yellow-400" />
+      <button type="submit" class="w-full bg-yellow-400 text-black font-semibold py-2 rounded-lg hover:bg-yellow-300 transition">Login</button>
+    </form>
+
+    <!-- Quick Links -->
+    <p class="text-sm text-gray-400 mt-3 text-center">
+      <a href="#" id="signupLink" class="hover:text-yellow-400">Sign Up</a> | 
+      <a href="#" class="hover:text-yellow-400">Forgot Password?</a>
+    </p>
+  </div>
+
+  <!-- Signup Modal -->
+  <div id="signupModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center hidden">
+    <div class="bg-gray-900 rounded-2xl p-6 w-full max-w-md relative">
+      <button id="closeModal" class="absolute top-3 right-3 text-gray-400 hover:text-white text-xl">&times;</button>
+      <h2 class="text-2xl font-heading mb-4 text-center text-green-400">Sign Up</h2>
+      <form id="signupForm" class="space-y-3">
+        <input type="text" placeholder="Full Name" required class="w-full px-4 py-2 rounded-lg text-black focus:ring-2 focus:ring-green-400" />
+        <input type="email" placeholder="Email" required class="w-full px-4 py-2 rounded-lg text-black focus:ring-2 focus:ring-green-400" />
+        <input type="password" placeholder="Password" required class="w-full px-4 py-2 rounded-lg text-black focus:ring-2 focus:ring-green-400" />
+        <button type="submit" class="w-full bg-green-500 text-white font-semibold py-2 rounded-lg hover:bg-green-400 transition">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const userBtn = document.getElementById('userBtn');
+    const adminBtn = document.getElementById('adminBtn');
+    const loginForm = document.getElementById('loginForm');
+    const signupLink = document.getElementById('signupLink');
+    const signupModal = document.getElementById('signupModal');
+    const closeModal = document.getElementById('closeModal');
+    const signupForm = document.getElementById('signupForm');
+
+    let role = 'user';
+
+    // Toggle role
+    userBtn.onclick = () => {
+      role = 'user';
+      loginForm.querySelector('button').classList.replace('bg-red-500', 'bg-yellow-400');
+      loginForm.querySelector('button').classList.replace('text-white', 'text-black');
+    }
+
+    adminBtn.onclick = () => {
+      role = 'admin';
+      loginForm.querySelector('button').classList.replace('bg-yellow-400', 'bg-red-500');
+      loginForm.querySelector('button').classList.replace('text-black', 'text-white');
+    }
+
+    // Login submit
+    loginForm.onsubmit = (e) => {
+      e.preventDefault();
+      if(role === 'user') window.location.href = 'index.html';
+      else window.location.href = 'admin.html';
+    }
+
+    // Show signup modal
+    signupLink.onclick = (e) => {
+      e.preventDefault();
+      signupModal.classList.remove('hidden');
+    }
+
+    // Close modal
+    closeModal.onclick = () => {
+      signupModal.classList.add('hidden');
+    }
+
+    // Signup submit
+    signupForm.onsubmit = (e) => {
+      e.preventDefault();
+      alert(`✅ ${role.charAt(0).toUpperCase() + role.slice(1)} registered successfully!`);
+      signupModal.classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
